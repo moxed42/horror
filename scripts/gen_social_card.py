@@ -40,15 +40,26 @@ def find_chrome() -> str:
     )
 
 
+SANTA_HAT = (
+    '<svg style="position:absolute;left:50%;top:-34px;width:104px;height:84px;'
+    'transform:translateX(-46%) rotate(14deg);filter:none" viewBox="0 0 104 84">'
+    '<path d="M10 66C14 30 40 6 74 12c-12 8-16 20-14 30 4 8 14 14 30 24z" fill="#d62828"/>'
+    '<rect x="4" y="58" width="96" height="20" rx="10" fill="#f6f6f9"/>'
+    '<circle cx="76" cy="12" r="10" fill="#f6f6f9"/></svg>'
+)
+
+
 def main():
-    if len(sys.argv) != 2:
-        print(f"Usage: python {sys.argv[0]} \"tagline text\"", file=sys.stderr)
+    args = [a for a in sys.argv[1:] if a != "--santa-hat"]
+    santa_hat = "--santa-hat" in sys.argv[1:]
+    if len(args) != 1:
+        print(f"Usage: python {sys.argv[0]} \"tagline text\" [--santa-hat]", file=sys.stderr)
         sys.exit(1)
-    tagline = sys.argv[1]
+    tagline = args[0]
 
     chrome = find_chrome()
 
-    html = SOURCE_TEMPLATE.read_text().replace("__TAGLINE__", tagline)
+    html = SOURCE_TEMPLATE.read_text().replace("__TAGLINE__", tagline).replace("__HAT__", SANTA_HAT if santa_hat else "")
     RENDERED_HTML.write_text(html)
 
     subprocess.run(
