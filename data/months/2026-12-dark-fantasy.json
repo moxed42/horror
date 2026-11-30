@@ -3,7 +3,176 @@
   "theme": "Dark Fantasy",
   "month_label": "December 2026",
   "subtitle": "Monthly horror picks for the mortally curious.",
-  "vote_instructions": "Picks coming soon — check back once the reading list is up.",
-  "novels": [],
-  "short_works": []
+  "vote_instructions": "Vote for as many novels and short works as you're interested in.",
+  "novels": [
+    {
+      "type": "Novel",
+      "title": "The Library at Mount Char",
+      "author": "Scott Hawkins (2015)",
+      "pages": "~390 pages",
+      "debut_label": "Debut novel: Yes",
+      "avg_rating": "N/A",
+      "theme_fit": 5,
+      "cw_tier": "extreme",
+      "cw_label": "Extreme",
+      "vibe": "Gleefully brutal, darkly funny cosmic fantasy about godlike power and very damaged people.",
+      "summary": "Carolyn is one of a dozen adopted children raised in a mysterious library by a godlike figure they call Father, each trained in one terrifying catalog of knowledge. When Father disappears, the survivors fight over what he left behind. Equal parts dark fantasy, horror, and black comedy.",
+      "warnings": "Graphic violence and gore, torture, child abuse (backstory), rape and sexual assault, animal death, body horror.",
+      "is_winner": false,
+      "origin": "United States",
+      "age_category": "Adult"
+    },
+    {
+      "type": "Novel",
+      "title": "Krampus: The Yule Lord",
+      "author": "Brom (2012)",
+      "pages": "~370 pages",
+      "debut_label": "Debut novel: No",
+      "avg_rating": "4.1\u2605",
+      "theme_fit": 5,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Southern-gothic holiday dark fantasy, sooty, mean, and soaked in Norse myth.",
+      "summary": "On Christmas Eve, a down-on-his-luck West Virginia songwriter gets dragged into an ancient war between Santa and Krampus, grandson of Loki. Brom, who also illustrates his own books, retells the Yule myth as a dark fantasy road trip.",
+      "warnings": "Violence and gore (including decapitation), abuse, child endangerment, drug use (meth), animal death.",
+      "is_winner": false,
+      "origin": "United States",
+      "age_category": "Adult"
+    },
+    {
+      "type": "Novel",
+      "title": "Winterset Hollow",
+      "author": "Jonathan Edward Durham (2021)",
+      "pages": "~290 pages",
+      "debut_label": "Debut novel: Yes",
+      "avg_rating": "3.9\u2605",
+      "theme_fit": 4,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "A cozy-looking children's-book premise turned inside out into something bloody and unsettling.",
+      "summary": "A group of friends travels to the island that inspired a beloved childhood animal book, and the story turns to horror. A genre-crossing dark fantasy that reviewers describe as closer to horror than anything for kids. A new UK edition is due from Hachette.",
+      "warnings": "Violence and gore, abusive pasts, depression, mental illness themes.",
+      "is_winner": false,
+      "origin": "N/A",
+      "age_category": "Adult"
+    },
+    {
+      "type": "Novel",
+      "title": "Aching God",
+      "author": "Mike Shel (2018)",
+      "pages": "~410 pages",
+      "debut_label": "Debut novel: Yes",
+      "avg_rating": "4.2\u2605",
+      "theme_fit": 5,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Grimy, creeping-dread sword-and-sorcery with a strong tabletop-dungeon flavor.",
+      "summary": "Retired adventurer Auric Manteo is pulled back into an expedition into something ancient and hungry, with his daughter's life and a coming plague hanging on the outcome. A dark fantasy with undead, brutal fights and a heavy tabletop-dungeon vibe. First in the Iconoclasts trilogy.",
+      "warnings": "Graphic violence and gore, undead, plague themes, danger to a child.",
+      "is_winner": false,
+      "origin": "N/A",
+      "age_category": "Adult",
+      "series": {
+        "name": "Iconoclasts",
+        "books": [
+          "Aching God",
+          "Sin Eater",
+          "Idols Fall"
+        ]
+      }
+    }
+  ],
+  "short_works": [
+    {
+      "type": "Short story",
+      "title": "Worms of the Earth",
+      "author": "Robert E. Howard (1932)",
+      "pages": "N/A",
+      "debut_label": "Debut book: No",
+      "avg_rating": "N/A",
+      "theme_fit": 5,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Pulp sword-and-sorcery that curdles into subterranean horror.",
+      "summary": "Bran Mak Morn, last king of the Picts, will do anything to save his people from Rome, including seeking help from the ancient, monstrous Worms of the Earth. Often called one of Howard's best, an effective blend of horror and adventure.",
+      "warnings": "Violence and death, monstrous body horror, period-typical racism and xenophobia.",
+      "is_winner": false,
+      "origin": "United States",
+      "age_category": "Adult",
+      "series": {
+        "name": "Bran Mak Morn",
+        "books": [
+          "Kings of the Night",
+          "The Dark Man",
+          "Worms of the Earth",
+          "Men of the Shadows",
+          "The Lost Valley of Iskander"
+        ]
+      }
+    },
+    {
+      "type": "Short story",
+      "title": "The Doom That Came to Sarnath",
+      "author": "H.P. Lovecraft (1920)",
+      "pages": "N/A",
+      "debut_label": "Debut book: No",
+      "avg_rating": "N/A",
+      "theme_fit": 4,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Short, mythic, Dunsany-flavored doom with a cold sting in the tail.",
+      "summary": "The splendid city of Sarnath stands where an older, stranger people once lived, and the city's founders never forgot to hate them. A brief Dreamlands-style fable about pride and vengeance, written in 1919 and first published in 1920.",
+      "warnings": "Mass death, violence, extermination of a people, period-typical racism.",
+      "is_winner": false,
+      "origin": "United States",
+      "age_category": "Adult"
+    },
+    {
+      "type": "Short story",
+      "title": "The Dark Eidolon",
+      "author": "Clark Ashton Smith (1935)",
+      "pages": "N/A",
+      "debut_label": "Debut book: No",
+      "avg_rating": "N/A",
+      "theme_fit": 5,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Ornate, sardonic Zothique sorcery about a revenge that goes too far.",
+      "summary": "A sorcerer who suffered an injury as a beggar boy plots revenge on the emperor who hurt him. Critics rank this Zothique story among Smith's best, and it is a centerpiece of Penguin's collected edition.",
+      "warnings": "Violence and death, necromancy, mass death, revenge themes.",
+      "is_winner": false,
+      "origin": "United States",
+      "age_category": "Adult",
+      "series": {
+        "name": "Zothique",
+        "books": [
+          "The Empire of the Necromancers",
+          "The Isle of the Torturers",
+          "The Charnel God",
+          "The Witchcraft of Ulua",
+          "Xeethra",
+          "The Dark Eidolon"
+        ]
+      }
+    },
+    {
+      "type": "Short story",
+      "title": "Cursed Bunny",
+      "author": "Bora Chung (2017, tr. 2021)",
+      "pages": "N/A",
+      "debut_label": "Debut book: N/A",
+      "avg_rating": "N/A",
+      "theme_fit": 4,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Deadpan, surreal Korean horror where the supernatural is a metaphor with teeth.",
+      "summary": "A cursed rabbit-shaped object follows a family through a string of misfortunes. The title story of Chung's collection, shortlisted for the 2022 International Booker Prize, translated by Anton Hur. Her stories use horror to dig into capitalism and the patriarchy.",
+      "warnings": "Violence and death, body horror, themes of poverty and misfortune.",
+      "is_winner": false,
+      "origin": "South Korea",
+      "age_category": "Adult"
+    }
+  ],
+  "novels_subtitle": "Pick your favorite way to walk into the dark.",
+  "short_works_subtitle": "Pick your favorite shorter descent into the old dark."
 }
