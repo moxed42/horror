@@ -4,6 +4,7 @@
 Usage:
     python scripts/build.py data/months/2026-08-body-horror.json
 """
+import hashlib
 import json
 import sys
 from datetime import date
@@ -16,6 +17,13 @@ ARCHIVE_DIR = REPO_ROOT / "archive"
 AUTHORS_PATH = REPO_ROOT / "data" / "authors.json"
 POLLS_PATH = REPO_ROOT / "data" / "polls.json"
 BASE_URL = "https://finalgirlsbookclub.com/"
+# Discord and other link-preview crawlers cache the image by URL, so tag it with a
+# content hash: regenerating the card changes the URL and forces a fresh fetch.
+_CARD = Path(__file__).resolve().parent.parent / "assets" / "social-card.png"
+SOCIAL_CARD_URL = (
+    f"{BASE_URL}assets/social-card.png?v={hashlib.md5(_CARD.read_bytes()).hexdigest()[:8]}"
+    if _CARD.exists() else f"{BASE_URL}assets/social-card.png"
+)
 
 
 def load_polls() -> list:
@@ -360,6 +368,7 @@ def render_page(
         "__SHORT_WORKS_SECTION__": short_works_section,
         "__OG_DESCRIPTION__": og_description,
         "__BASE_URL__": BASE_URL,
+        "__SOCIAL_CARD_URL__": SOCIAL_CARD_URL,
         "__PAGE_URL__": page_url,
         "__FAVICON_HREF__": favicon_href,
         "__APPLE_ICON_HREF__": f"{assets_prefix}apple-touch-icon.png",
@@ -414,6 +423,7 @@ def render_archive_index() -> str:
     replacements = {
         "__ARCHIVE_SECTIONS__": "\n".join(sections),
         "__BASE_URL__": BASE_URL,
+        "__SOCIAL_CARD_URL__": SOCIAL_CARD_URL,
         "__PAGE_URL__": BASE_URL + "archive/index.html",
     }
     for token, value in replacements.items():
@@ -933,6 +943,7 @@ def render_stats_page(current_slug: str | None = None) -> str:
         "__HAB_COUNT__": str(stats["hab_count"]),
         "__LAST_UPDATED__": f'{date.today():%B} {date.today().day}, {date.today():%Y}',
         "__BASE_URL__": BASE_URL,
+        "__SOCIAL_CARD_URL__": SOCIAL_CARD_URL,
         "__PAGE_URL__": f"{BASE_URL}stats.html",
     }
     for key, value in noms.items():
@@ -1161,6 +1172,7 @@ def render_polls_page() -> str:
         "__POLL_MONTH_LINKS__": "\n      ".join(month_links),
         "__LAST_UPDATED__": f'{date.today():%B} {date.today().day}, {date.today():%Y}',
         "__BASE_URL__": BASE_URL,
+        "__SOCIAL_CARD_URL__": SOCIAL_CARD_URL,
         "__PAGE_URL__": f"{BASE_URL}polls.html",
     }
     for token, value in replacements.items():
