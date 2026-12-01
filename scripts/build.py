@@ -290,6 +290,17 @@ def render_page(
 
     page_title = f"Final Girls Book Club · {theme} Picks" if theme else "Final Girls Book Club Picks"
 
+    meeting_date = month.get("meeting_date")
+    if meeting_date:
+        meeting = date.fromisoformat(meeting_date)
+        meeting_block = (
+            f'        <p class="month-tag meeting-date">\n'
+            f'          Club meeting: <span class="mono">{meeting:%A, %B} {meeting.day}</span>\n'
+            f'        </p>\n'
+        )
+    else:
+        meeting_block = ""
+
     if theme:
         theme_chip_block = (
             f'        <div class="theme-chip">\n'
@@ -361,6 +372,7 @@ def render_page(
         "__PAGE_TITLE__": page_title,
         "__SUBTITLE__": month["subtitle"],
         "__THEME_CHIP_BLOCK__": theme_chip_block,
+        "__MEETING_BLOCK__": meeting_block,
         "__THEME_FIT_LEGEND_BLOCK__": theme_fit_legend_block,
         "__MONTH_LABEL__": month["month_label"],
         "__NOVELS_SUBTITLE__": novels_subtitle,
