@@ -1673,6 +1673,102 @@
           "is_winner": false
         }
       ]
+    },
+    {
+      "archive_month": "2026-12",
+      "poll_date": null,
+      "poll_type": "book",
+      "unique_voters": null,
+      "poll_submissions": null,
+      "total_option_votes": null,
+      "average_votes_per_person": null,
+      "data_quality": "partial",
+      "options": [
+        {
+          "title": "The Library at Mount Char",
+          "canonical_title": "The Library at Mount Char",
+          "author": "Scott Hawkins",
+          "canonical_author": "Scott Hawkins",
+          "votes": 13,
+          "percentage": 43,
+          "is_winner": true
+        },
+        {
+          "title": "Krampus: The Yule Lord",
+          "canonical_title": "Krampus: The Yule Lord",
+          "author": "Brom",
+          "canonical_author": "Brom",
+          "votes": 9,
+          "percentage": 30,
+          "is_winner": false
+        },
+        {
+          "title": "Aching God",
+          "canonical_title": "Aching God",
+          "author": "Mike Shel",
+          "canonical_author": "Mike Shel",
+          "votes": 5,
+          "percentage": 17,
+          "is_winner": false
+        },
+        {
+          "title": "Winterset Hollow",
+          "canonical_title": "Winterset Hollow",
+          "author": "Jonathan Edward Durham",
+          "canonical_author": "Jonathan Edward Durham",
+          "votes": 3,
+          "percentage": 10,
+          "is_winner": false
+        }
+      ]
+    },
+    {
+      "archive_month": "2026-12",
+      "poll_date": null,
+      "poll_type": "short_story",
+      "unique_voters": null,
+      "poll_submissions": null,
+      "total_option_votes": null,
+      "average_votes_per_person": null,
+      "data_quality": "partial",
+      "options": [
+        {
+          "title": "The Doom That Came to Sarnath",
+          "canonical_title": "The Doom That Came to Sarnath",
+          "author": "H.P. Lovecraft",
+          "canonical_author": "H.P. Lovecraft",
+          "votes": 10,
+          "percentage": 32,
+          "is_winner": true
+        },
+        {
+          "title": "Cursed Bunny",
+          "canonical_title": "Cursed Bunny",
+          "author": "Bora Chung",
+          "canonical_author": "Bora Chung",
+          "votes": 8,
+          "percentage": 26,
+          "is_winner": false
+        },
+        {
+          "title": "Worms of the Earth",
+          "canonical_title": "Worms of the Earth",
+          "author": "Robert E. Howard",
+          "canonical_author": "Robert E. Howard",
+          "votes": 7,
+          "percentage": 23,
+          "is_winner": false
+        },
+        {
+          "title": "The Dark Eidolon",
+          "canonical_title": "The Dark Eidolon",
+          "author": "Clark Ashton Smith",
+          "canonical_author": "Clark Ashton Smith",
+          "votes": 6,
+          "percentage": 19,
+          "is_winner": false
+        }
+      ]
     }
   ]
 }
