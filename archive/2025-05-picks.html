@@ -515,6 +515,27 @@
     .sa-block.sa-high { border-left-color: var(--accent-warn-strong); }
     .sa-block.sa-unknown { border-left-color: #8a8aa8; }
     .sa-block-level { font-weight: 700; font-size: 1rem; margin: 2px 0; }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .share-btn:hover, .share-btn:focus-visible { border-color: var(--accent); color: var(--accent-soft); outline: none; }
+    .share-btn.copied { border-color: rgba(155, 199, 109, 0.8); color: #e6fadc; }
+    .site-nav { flex-wrap: wrap; row-gap: 8px; }
+    @media (max-width: 480px) {
+      .share-btn #shareLabel { display: none; }
+      .share-btn.copied #shareLabel { display: inline; }
+    }
   </style>
 </head>
 <body>
@@ -528,7 +549,44 @@
         <img id="visitBadge" src="https://api.visitorbadge.io/api/visitors?path=finalgirlsbookclub.moxed42&label=visits&labelColor=%23111221&countColor=%23f54545&style=flat-square" alt="visit count" loading="lazy">
         <button type="button" class="visit-refresh" id="visitRefresh" aria-label="Refresh visit count" title="Refresh visit count">&#8635;</button>
       </span>
+      <button type="button" class="share-btn" id="shareBtn" aria-label="Share the Final Girls Book Club link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span id="shareLabel">Share</span>
+      </button>
     </nav>
+    <script>
+      (function () {
+        var SHARE_URL = "https://finalgirlsbookclub.com/";
+        var btn = document.getElementById("shareBtn");
+        var label = document.getElementById("shareLabel");
+        if (!btn) return;
+        function flash(msg) {
+          label.textContent = msg;
+          btn.classList.add("copied");
+          setTimeout(function () { label.textContent = "Share"; btn.classList.remove("copied"); }, 2000);
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = SHARE_URL; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          if (ok) flash("Copied!"); else window.prompt("Copy this link:", SHARE_URL);
+        }
+        btn.addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: "Final Girls Book Club", text: "Final Girls Book Club: monthly horror picks.", url: SHARE_URL })
+              .catch(function (err) { if (err && err.name !== "AbortError") fallback(); });
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_URL).then(function () { flash("Copied!"); }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
     <script>
       (function () {
         var btn = document.getElementById("visitRefresh");
