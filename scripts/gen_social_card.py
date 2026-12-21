@@ -50,16 +50,25 @@ SANTA_HAT = (
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--santa-hat"]
-    santa_hat = "--santa-hat" in sys.argv[1:]
+    argv = sys.argv[1:]
+    icon = "\U0001F480"  # skull, the default
+    if "--icon" in argv:
+        i = argv.index("--icon")
+        if i + 1 >= len(argv):
+            print("--icon needs an emoji", file=sys.stderr)
+            sys.exit(1)
+        icon = argv[i + 1]
+        del argv[i:i + 2]
+    args = [a for a in argv if a != "--santa-hat"]
+    santa_hat = "--santa-hat" in argv
     if len(args) != 1:
-        print(f"Usage: python {sys.argv[0]} \"tagline text\" [--santa-hat]", file=sys.stderr)
+        print(f"Usage: python {sys.argv[0]} \"tagline text\" [--santa-hat] [--icon EMOJI]", file=sys.stderr)
         sys.exit(1)
     tagline = args[0]
 
     chrome = find_chrome()
 
-    html = SOURCE_TEMPLATE.read_text().replace("__TAGLINE__", tagline).replace("__HAT__", SANTA_HAT if santa_hat else "")
+    html = SOURCE_TEMPLATE.read_text().replace("__TAGLINE__", tagline).replace("__HAT__", SANTA_HAT if santa_hat else "").replace("__ICON__", icon)
     RENDERED_HTML.write_text(html)
 
     subprocess.run(
