@@ -73,7 +73,12 @@
         "Pop Culture Podium review, Nov 2023"
       ],
       "is_winner": false,
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "sexual_assault": {
+        "level": "none",
+        "summary": "No sexual assault, rape, sexual violence or harassment tags (about 6 StoryGraph reviewers).",
+        "detail": "No sexual assault, rape, sexual violence or harassment tags from about 6 StoryGraph reviewers. That is a small sample, so it is a signal rather than a guarantee. The heavy content here is harm to children, listed below."
+      }
     },
     {
       "type": "Novel",
@@ -139,7 +144,12 @@
         "Publisher blurb"
       ],
       "is_winner": false,
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "sexual_assault": {
+        "level": "none",
+        "summary": "No SA or harassment tags, but only 1 reviewer tagged it, so confidence is low.",
+        "detail": "No sexual assault, rape, sexual violence or harassment tags. Only one StoryGraph reviewer tagged this book (sexual content moderate), so confidence is low."
+      }
     },
     {
       "type": "Novel",
@@ -155,7 +165,7 @@
       "summary": "Dr. Trevor Adams is brilliant and unethical. When a cosmetic clinic hires him to create a weight-loss treatment, he splices pygmy shrew DNA into clients who want to eat anything without gaining a pound. Shrews must eat twice their body weight every day, and they will attack and consume prey much bigger than themselves. When the clients start burning more calories than they can ever eat, Adams realizes he has made one terrible mistake.",
       "warnings": "Cannibalism, eating disorders and body shaming, graphic gore, sexual assault / sexual violence (tagged once each), animal death (pets), body horror, unethical medical experimentation.",
       "origin": "United States",
-      "cw_note": "Draft: tags come from about 6 StoryGraph reviewers. Some StoryGraph pages titled Voracious show much heavier SA tags; they appear to be a different book and were not used. Please confirm this is the Wrath James White novella.",
+      "cw_note": "Draft: tags come from about 6 StoryGraph reviewers. Confirmed to be the Wrath James White novella. Heavier SA tags on other StoryGraph pages titled Voracious belong to different books and were not used.",
       "content_warnings": [
         {
           "label": "Cannibalism / being eaten alive",
@@ -214,7 +224,12 @@
         "Hellnotes review"
       ],
       "is_winner": false,
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "sexual_assault": {
+        "level": "low",
+        "summary": "Sexual assault and sexual violence each tagged graphic once, from about 6 reviewers. Where it falls is unknown.",
+        "detail": "Sexual assault and sexual violence are each tagged graphic by 1 reviewer out of about 6 who tagged it, plus 1 minor pedophilia tag. No rape or harassment tags. One reviewer mentions vulgar sexual references. We could not tell whether it is one scene or whether it can be skipped. Heavier SA tags on other StoryGraph pages titled Voracious belong to different books and were not used."
+      }
     },
     {
       "type": "Novel",
@@ -285,7 +300,12 @@
         "Author bio"
       ],
       "is_winner": false,
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "sexual_assault": {
+        "level": "moderate",
+        "summary": "Sexual violence tagged by roughly 1 reader in 8 (12 graphic, 3 moderate), plus 4 sexual assault and 1 rape tag. It may be in the opening witch-trial timeline; unconfirmed.",
+        "detail": "Of about 125 StoryGraph reviewers, 12 tagged sexual violence graphic and 3 moderate, 4 tagged sexual assault, 1 rape and 1 harassment, and 20 tagged misogyny graphic. The book opens in a historical witch-trial timeline before switching to the present, and one reviewer calls the opening scene diabolical, so the SA may be concentrated there and skippable. Nobody has confirmed that."
+      }
     }
   ],
   "short_works": [
@@ -354,7 +374,12 @@
         "Author Wars and Dark Moon Books bibliography (publication details)"
       ],
       "is_winner": false,
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "sexual_assault": {
+        "level": "none",
+        "summary": "None in the text I read (all but the final paragraph). Sex is consensual but explicit.",
+        "detail": "No sexual assault in the story as I read it (all but the final paragraph). The sex scene is consensual but explicit. Related content: abortion, the death of a pregnant woman, and the decayed body of a pregnant teenager. The narrator's jealous rage includes thoughts of strangling his partner."
+      }
     },
     {
       "type": "Short story",
@@ -380,7 +405,12 @@
         "Author Wars (publication details)"
       ],
       "is_winner": false,
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "sexual_assault": {
+        "level": "unknown",
+        "summary": "Not checked. I could not read this story or find any warnings for it.",
+        "detail": "Not checked. We have no warning list for this story and could not read it. Please do not assume there is none."
+      }
     },
     {
       "type": "Short story",
@@ -440,7 +470,12 @@
         "StoryGraph tags (whole-volume level only)"
       ],
       "is_winner": false,
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "sexual_assault": {
+        "level": "none",
+        "summary": "None in the plot summaries I found, but I have not read the story. Other stories in Volume One do have sexual content.",
+        "detail": "None mentioned in the plot summaries I found, but I have not read the full story, so this is unverified. StoryGraph tags for the whole of Volume One include sexual content; those may belong to other stories in the volume."
+      }
     }
   ]
 }

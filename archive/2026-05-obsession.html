@@ -502,6 +502,19 @@
     .cw-section-title { margin-top: 14px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); }
     .cw-unconfirmed li, .cw-sources li { font-size: 0.8rem; color: var(--text-muted); padding: 2px 0 2px 12px; position: relative; }
     .cw-unconfirmed li::before, .cw-sources li::before { content: "\2022"; position: absolute; left: 0; }
+    /* Explicit sexual-assault callout */
+    .sa-line { font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.06); margin-top: 4px; padding: 6px 0 0 8px; border-left: 3px solid var(--border-subtle); }
+    .sa-line strong { color: var(--text-main); }
+    .sa-line.sa-none { border-left-color: rgba(155, 199, 109, 0.8); }
+    .sa-line.sa-low, .sa-line.sa-moderate { border-left-color: var(--accent-warn-soft); }
+    .sa-line.sa-high { border-left-color: var(--accent-warn-strong); }
+    .sa-line.sa-unknown { border-left-color: #8a8aa8; }
+    .sa-block { margin: 12px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 3px solid var(--border-subtle); }
+    .sa-block.sa-none { border-left-color: rgba(155, 199, 109, 0.8); }
+    .sa-block.sa-low, .sa-block.sa-moderate { border-left-color: var(--accent-warn-soft); }
+    .sa-block.sa-high { border-left-color: var(--accent-warn-strong); }
+    .sa-block.sa-unknown { border-left-color: #8a8aa8; }
+    .sa-block-level { font-weight: 700; font-size: 1rem; margin: 2px 0; }
   </style>
 </head>
 <body>

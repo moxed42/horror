@@ -137,6 +137,45 @@ CW_LEVELS = {
 }
 
 
+SA_LEVELS = {
+    "none": "None found",
+    "low": "Low",
+    "moderate": "Low to moderate",
+    "high": "High",
+    "unknown": "Not checked",
+}
+
+
+def render_sa(book: dict) -> tuple[str, str]:
+    """Return (card_line, dialog_block) for the explicit sexual-assault callout.
+
+    Optional per-book field `sexual_assault`:
+      {"level": none|low|moderate|high|unknown, "summary": str (card line),
+       "detail": str (dialog text)}
+    It is shown even when there is none, so readers can see it was checked.
+    """
+    import html as _h
+    sa = book.get("sexual_assault")
+    if not sa:
+        return "", ""
+    lvl = sa.get("level", "unknown")
+    label = SA_LEVELS.get(lvl, lvl)
+    line = (
+        f'          <p class="sa-line sa-{lvl}">\n'
+        f'            <span class="warnings-label">Sexual assault:</span>\n'
+        f'            <strong>{_h.escape(label)}.</strong> {_h.escape(sa["summary"])}\n'
+        f'          </p>\n'
+    )
+    block = (
+        f'            <div class="sa-block sa-{lvl}">\n'
+        f'              <div class="cw-dialog-kicker">Sexual assault</div>\n'
+        f'              <div class="sa-block-level">{_h.escape(label)}</div>\n'
+        f'              <div class="cw-item-detail">{_h.escape(sa.get("detail", sa["summary"]))}</div>\n'
+        f'            </div>\n'
+    )
+    return line, block
+
+
 def render_cw(book: dict, uid: str) -> tuple[str, str]:
     """Return (badge_html, dialog_html) for a book's content-warning badge.
 
@@ -179,6 +218,7 @@ def render_cw(book: dict, uid: str) -> tuple[str, str]:
             f'                <div class="cw-item-detail">{_h.escape(it.get("detail", ""))}</div>\n'
             f'              </li>'
         )
+    _, sa_block = render_sa(book)
     note = book.get("cw_note")
     note_html = f'            <p class="cw-note">{_h.escape(note)}</p>\n' if note else ""
     nc = book.get("cw_not_confirmed")
@@ -205,6 +245,7 @@ def render_cw(book: dict, uid: str) -> tuple[str, str]:
         f'              <button type="button" class="cw-close" aria-label="Close">&times;</button>\n'
         f'            </div>\n'
         f'            <span class="badge badge-warnings {tier}"><span class="badge-label">CW</span> {label}</span>\n'
+        f'{sa_block}'
         f'{note_html}'
         f'            <ul class="cw-list">\n' + "\n".join(rows) + '\n            </ul>\n'
         f'{nc_html}{src_html}'
@@ -287,6 +328,7 @@ def render_book_card(book: dict, month_label: str, assets_prefix: str = "assets/
     import re as _re
     cw_badge, cw_dialog = render_cw(book, _re.sub(r"[^a-z0-9]+", "-", book["title"].lower()).strip("-"))
     replacements = {
+        "__SA_LINE__": render_sa(book)[0],
         "__CW_BADGE__": cw_badge,
         "__CW_DIALOG__": cw_dialog,
         "__SELECTED_CLASS__": " selected" if is_winner else "",

@@ -502,6 +502,19 @@
     .cw-section-title { margin-top: 14px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); }
     .cw-unconfirmed li, .cw-sources li { font-size: 0.8rem; color: var(--text-muted); padding: 2px 0 2px 12px; position: relative; }
     .cw-unconfirmed li::before, .cw-sources li::before { content: "\2022"; position: absolute; left: 0; }
+    /* Explicit sexual-assault callout */
+    .sa-line { font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.06); margin-top: 4px; padding: 6px 0 0 8px; border-left: 3px solid var(--border-subtle); }
+    .sa-line strong { color: var(--text-main); }
+    .sa-line.sa-none { border-left-color: rgba(155, 199, 109, 0.8); }
+    .sa-line.sa-low, .sa-line.sa-moderate { border-left-color: var(--accent-warn-soft); }
+    .sa-line.sa-high { border-left-color: var(--accent-warn-strong); }
+    .sa-line.sa-unknown { border-left-color: #8a8aa8; }
+    .sa-block { margin: 12px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 3px solid var(--border-subtle); }
+    .sa-block.sa-none { border-left-color: rgba(155, 199, 109, 0.8); }
+    .sa-block.sa-low, .sa-block.sa-moderate { border-left-color: var(--accent-warn-soft); }
+    .sa-block.sa-high { border-left-color: var(--accent-warn-strong); }
+    .sa-block.sa-unknown { border-left-color: #8a8aa8; }
+    .sa-block-level { font-weight: 700; font-size: 1rem; margin: 2px 0; }
   </style>
 </head>
 <body>
@@ -632,6 +645,10 @@
             <span class="origin-label">Origin:</span>
             United States
           </p>
+          <p class="sa-line sa-none">
+            <span class="warnings-label">Sexual assault:</span>
+            <strong>None found.</strong> No sexual assault, rape, sexual violence or harassment tags (about 6 StoryGraph reviewers).
+          </p>
           <p class="warnings">
             <span class="warnings-label">Content warnings:</span>
             Babies/toddlers fighting to the death, child abuse and child death, kidnapping, torture, trafficking, graphic violence and gore. No sexual assault tags.
@@ -645,6 +662,11 @@
               <button type="button" class="cw-close" aria-label="Close">&times;</button>
             </div>
             <span class="badge badge-warnings extreme"><span class="badge-label">CW</span> Extreme</span>
+            <div class="sa-block sa-none">
+              <div class="cw-dialog-kicker">Sexual assault</div>
+              <div class="sa-block-level">None found</div>
+              <div class="cw-item-detail">No sexual assault, rape, sexual violence or harassment tags from about 6 StoryGraph reviewers. That is a small sample, so it is a signal rather than a guarantee. The heavy content here is harm to children, listed below.</div>
+            </div>
             <p class="cw-note">Draft: StoryGraph tags come from only about 6 reviewers, so treat them as a signal, not a measurement.</p>
             <ul class="cw-list">
               <li class="cw-item cw-central">
@@ -728,6 +750,10 @@
             <span class="origin-label">Origin:</span>
             United States
           </p>
+          <p class="sa-line sa-none">
+            <span class="warnings-label">Sexual assault:</span>
+            <strong>None found.</strong> No SA or harassment tags, but only 1 reviewer tagged it, so confidence is low.
+          </p>
           <p class="warnings">
             <span class="warnings-label">Content warnings:</span>
             Graphic gore and violence, cannibalism, addiction and drug abuse, suicide, body horror, murder (single-reviewer tags).
@@ -741,6 +767,11 @@
               <button type="button" class="cw-close" aria-label="Close">&times;</button>
             </div>
             <span class="badge badge-warnings extreme"><span class="badge-label">CW</span> Extreme</span>
+            <div class="sa-block sa-none">
+              <div class="cw-dialog-kicker">Sexual assault</div>
+              <div class="sa-block-level">None found</div>
+              <div class="cw-item-detail">No sexual assault, rape, sexual violence or harassment tags. Only one StoryGraph reviewer tagged this book (sexual content moderate), so confidence is low.</div>
+            </div>
             <p class="cw-note">Draft: every StoryGraph tag below comes from a single reviewer, so confidence is low.</p>
             <ul class="cw-list">
               <li class="cw-item cw-graphic">
@@ -821,6 +852,10 @@
             <span class="origin-label">Origin:</span>
             United States
           </p>
+          <p class="sa-line sa-low">
+            <span class="warnings-label">Sexual assault:</span>
+            <strong>Low.</strong> Sexual assault and sexual violence each tagged graphic once, from about 6 reviewers. Where it falls is unknown.
+          </p>
           <p class="warnings">
             <span class="warnings-label">Content warnings:</span>
             Cannibalism, eating disorders and body shaming, graphic gore, sexual assault / sexual violence (tagged once each), animal death (pets), body horror, unethical medical experimentation.
@@ -834,7 +869,12 @@
               <button type="button" class="cw-close" aria-label="Close">&times;</button>
             </div>
             <span class="badge badge-warnings extreme"><span class="badge-label">CW</span> Extreme</span>
-            <p class="cw-note">Draft: tags come from about 6 StoryGraph reviewers. Some StoryGraph pages titled Voracious show much heavier SA tags; they appear to be a different book and were not used. Please confirm this is the Wrath James White novella.</p>
+            <div class="sa-block sa-low">
+              <div class="cw-dialog-kicker">Sexual assault</div>
+              <div class="sa-block-level">Low</div>
+              <div class="cw-item-detail">Sexual assault and sexual violence are each tagged graphic by 1 reviewer out of about 6 who tagged it, plus 1 minor pedophilia tag. No rape or harassment tags. One reviewer mentions vulgar sexual references. We could not tell whether it is one scene or whether it can be skipped. Heavier SA tags on other StoryGraph pages titled Voracious belong to different books and were not used.</div>
+            </div>
+            <p class="cw-note">Draft: tags come from about 6 StoryGraph reviewers. Confirmed to be the Wrath James White novella. Heavier SA tags on other StoryGraph pages titled Voracious belong to different books and were not used.</p>
             <ul class="cw-list">
               <li class="cw-item cw-central">
                 <div class="cw-item-head"><span class="cw-item-label">Cannibalism / being eaten alive</span><span class="cw-level">Central to the story</span></div>
@@ -921,6 +961,10 @@
             <span class="origin-label">Origin:</span>
             United Kingdom
           </p>
+          <p class="sa-line sa-moderate">
+            <span class="warnings-label">Sexual assault:</span>
+            <strong>Low to moderate.</strong> Sexual violence tagged by roughly 1 reader in 8 (12 graphic, 3 moderate), plus 4 sexual assault and 1 rape tag. It may be in the opening witch-trial timeline; unconfirmed.
+          </p>
           <p class="warnings">
             <span class="warnings-label">Content warnings:</span>
             Sexual violence (about 1 in 8 reviewers flagged it), graphic gore, body horror, misogyny and witch persecution, death, excrement, sexual content.
@@ -934,6 +978,11 @@
               <button type="button" class="cw-close" aria-label="Close">&times;</button>
             </div>
             <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <div class="sa-block sa-moderate">
+              <div class="cw-dialog-kicker">Sexual assault</div>
+              <div class="sa-block-level">Low to moderate</div>
+              <div class="cw-item-detail">Of about 125 StoryGraph reviewers, 12 tagged sexual violence graphic and 3 moderate, 4 tagged sexual assault, 1 rape and 1 harassment, and 20 tagged misogyny graphic. The book opens in a historical witch-trial timeline before switching to the present, and one reviewer calls the opening scene diabolical, so the SA may be concentrated there and skippable. Nobody has confirmed that.</div>
+            </div>
             <p class="cw-note">Draft: from about 125 StoryGraph reviewers. The sexual violence may be concentrated in the opening witch-trial timeline and may be skippable, but that is unconfirmed.</p>
             <ul class="cw-list">
               <li class="cw-item cw-graphic">
@@ -1028,6 +1077,10 @@
             <span class="origin-label">Origin:</span>
             United States
           </p>
+          <p class="sa-line sa-none">
+            <span class="warnings-label">Sexual assault:</span>
+            <strong>None found.</strong> None in the text I read (all but the final paragraph). Sex is consensual but explicit.
+          </p>
           <p class="warnings">
             <span class="warnings-label">Content warnings:</span>
             Abortion and fetal tissue, death of a pregnant woman (impalement), decayed corpse of a pregnant teen, explicit sex, jealousy and violent ideation, heavy drinking.
@@ -1041,6 +1094,11 @@
               <button type="button" class="cw-close" aria-label="Close">&times;</button>
             </div>
             <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <div class="sa-block sa-none">
+              <div class="cw-dialog-kicker">Sexual assault</div>
+              <div class="sa-block-level">None found</div>
+              <div class="cw-item-detail">No sexual assault in the story as I read it (all but the final paragraph). The sex scene is consensual but explicit. Related content: abortion, the death of a pregnant woman, and the decayed body of a pregnant teenager. The narrator&#x27;s jealous rage includes thoughts of strangling his partner.</div>
+            </div>
             <p class="cw-note">Compiled by reading the story at Nightmare Magazine. I did not read the final paragraph, so one more detail may be missing.</p>
             <ul class="cw-list">
               <li class="cw-item cw-central">
@@ -1121,6 +1179,10 @@
             <span class="origin-label">Origin:</span>
             United States
           </p>
+          <p class="sa-line sa-unknown">
+            <span class="warnings-label">Sexual assault:</span>
+            <strong>Not checked.</strong> Not checked. I could not read this story or find any warnings for it.
+          </p>
           <p class="warnings">
             <span class="warnings-label">Content warnings:</span>
             Not yet confirmed. See the CW popup.
@@ -1134,6 +1196,11 @@
               <button type="button" class="cw-close" aria-label="Close">&times;</button>
             </div>
             <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <div class="sa-block sa-unknown">
+              <div class="cw-dialog-kicker">Sexual assault</div>
+              <div class="sa-block-level">Not checked</div>
+              <div class="cw-item-detail">Not checked. We have no warning list for this story and could not read it. Please do not assume there is none.</div>
+            </div>
             <p class="cw-note">No warning list found and I could not read the story (only the opening paragraph). The Heavy tier is a placeholder until someone confirms it.</p>
             <ul class="cw-list">
 
@@ -1204,6 +1271,10 @@
             <span class="origin-label">Origin:</span>
             United Kingdom
           </p>
+          <p class="sa-line sa-none">
+            <span class="warnings-label">Sexual assault:</span>
+            <strong>None found.</strong> None in the plot summaries I found, but I have not read the story. Other stories in Volume One do have sexual content.
+          </p>
           <p class="warnings">
             <span class="warnings-label">Content warnings:</span>
             Torture and flaying, body mutilation, death (details of other stories in the volume not included).
@@ -1217,6 +1288,11 @@
               <button type="button" class="cw-close" aria-label="Close">&times;</button>
             </div>
             <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <div class="sa-block sa-none">
+              <div class="cw-dialog-kicker">Sexual assault</div>
+              <div class="sa-block-level">None found</div>
+              <div class="cw-item-detail">None mentioned in the plot summaries I found, but I have not read the full story, so this is unverified. StoryGraph tags for the whole of Volume One include sexual content; those may belong to other stories in the volume.</div>
+            </div>
             <p class="cw-note">Draft from a plot summary only. This covers just the title story, not the rest of Volume One (StoryGraph reader tags for the whole volume include child death and gun violence).</p>
             <ul class="cw-list">
               <li class="cw-item cw-central">
