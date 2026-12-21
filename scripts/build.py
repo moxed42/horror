@@ -129,6 +129,90 @@ def winner_label(month_label: str) -> str:
     return f"{first_word}’s Winner"
 
 
+CW_LEVELS = {
+    "central": "Central to the story",
+    "graphic": "Graphic / on the page",
+    "present": "Appears",
+    "mention": "Mentioned / brief",
+}
+
+
+def render_cw(book: dict, uid: str) -> tuple[str, str]:
+    """Return (badge_html, dialog_html) for a book's content-warning badge.
+
+    Books with a detailed `content_warnings` list get a clickable badge that
+    opens a <dialog> breakdown. Others keep the plain static badge.
+    Optional per-book fields:
+      content_warnings: [{"label", "level" (central|graphic|present|mention), "detail"}]
+      cw_not_confirmed: [str]  things we couldn't confirm either way
+      cw_note:          str    e.g. "Draft - compiled from ..." shown at the top
+      cw_sources:       [str]  where the warnings came from
+    """
+    import html as _h
+    tier, label = book["cw_tier"], book["cw_label"]
+    items = book.get("content_warnings")
+    if items is None:
+        badge = (
+            f'              <div class="badge badge-warnings {tier}" style="margin-top:6px;">\n'
+            f'                <span class="badge-label">CW</span>\n'
+            f'                {label}\n'
+            f'              </div>\n'
+        )
+        return badge, ""
+    dlg_id = f"cw-{uid}"
+    badge = (
+        f'              <button type="button" class="badge badge-warnings {tier} cw-trigger" '
+        f'data-cw-target="{dlg_id}" aria-haspopup="dialog" '
+        f'title="Tap for detailed content warnings" style="margin-top:6px;">\n'
+        f'                <span class="badge-label">CW</span>\n'
+        f'                {label}\n'
+        f'                <span class="cw-info" aria-hidden="true">\u24d8</span>\n'
+        f'              </button>\n'
+    )
+    rows = []
+    for it in items:
+        lvl = it.get("level", "present")
+        rows.append(
+            f'              <li class="cw-item cw-{lvl}">\n'
+            f'                <div class="cw-item-head"><span class="cw-item-label">{_h.escape(it["label"])}</span>'
+            f'<span class="cw-level">{_h.escape(CW_LEVELS.get(lvl, lvl))}</span></div>\n'
+            f'                <div class="cw-item-detail">{_h.escape(it.get("detail", ""))}</div>\n'
+            f'              </li>'
+        )
+    note = book.get("cw_note")
+    note_html = f'            <p class="cw-note">{_h.escape(note)}</p>\n' if note else ""
+    nc = book.get("cw_not_confirmed")
+    nc_html = (
+        '            <div class="cw-section-title">Not confirmed either way</div>\n'
+        '            <ul class="cw-unconfirmed">\n'
+        + "\n".join(f'              <li>{_h.escape(x)}</li>' for x in nc)
+        + '\n            </ul>\n'
+    ) if nc else ""
+    src = book.get("cw_sources")
+    src_html = (
+        '            <div class="cw-section-title">Sources</div>\n'
+        '            <ul class="cw-sources">\n'
+        + "\n".join(f'              <li>{_h.escape(x)}</li>' for x in src)
+        + '\n            </ul>\n'
+    ) if src else ""
+    dialog = (
+        f'          <dialog class="cw-dialog" id="{dlg_id}" aria-labelledby="{dlg_id}-title">\n'
+        f'            <div class="cw-dialog-head">\n'
+        f'              <div>\n'
+        f'                <div class="cw-dialog-kicker">Content warnings</div>\n'
+        f'                <h3 class="cw-dialog-title" id="{dlg_id}-title">{_h.escape(book["title"])}</h3>\n'
+        f'              </div>\n'
+        f'              <button type="button" class="cw-close" aria-label="Close">&times;</button>\n'
+        f'            </div>\n'
+        f'            <span class="badge badge-warnings {tier}"><span class="badge-label">CW</span> {label}</span>\n'
+        f'{note_html}'
+        f'            <ul class="cw-list">\n' + "\n".join(rows) + '\n            </ul>\n'
+        f'{nc_html}{src_html}'
+        f'          </dialog>\n'
+    )
+    return badge, dialog
+
+
 def render_book_card(book: dict, month_label: str, assets_prefix: str = "assets/") -> str:
     template = (TEMPLATES / "book_card.html").read_text()
     is_winner = book.get("is_winner", False)
@@ -200,7 +284,11 @@ def render_book_card(book: dict, month_label: str, assets_prefix: str = "assets/
     else:
         adaptation_block = ""
 
+    import re as _re
+    cw_badge, cw_dialog = render_cw(book, _re.sub(r"[^a-z0-9]+", "-", book["title"].lower()).strip("-"))
     replacements = {
+        "__CW_BADGE__": cw_badge,
+        "__CW_DIALOG__": cw_dialog,
         "__SELECTED_CLASS__": " selected" if is_winner else "",
         "__PICK_LABEL__": f'          <div class="pick-label">{winner_label(month_label)}</div>\n' if is_winner else "",
         "__HAB_BADGE__": hab_badge,
@@ -213,8 +301,6 @@ def render_book_card(book: dict, month_label: str, assets_prefix: str = "assets/
         "__SERIES_BLOCK__": series_block,
         "__ADAPTATION_BLOCK__": adaptation_block,
         "__THEME_FIT_BLOCK__": theme_fit_block,
-        "__CW_TIER__": book["cw_tier"],
-        "__CW_LABEL__": book["cw_label"],
         "__VIBE__": book["vibe"],
         "__SUMMARY__": book["summary"],
         "__ORIGIN__": book["origin"],

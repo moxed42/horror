@@ -3,7 +3,380 @@
   "theme": "Splatterpunk",
   "month_label": "January 2027",
   "subtitle": "Monthly horror picks for the mortally curious.",
-  "vote_instructions": "Picks coming soon — check back once the reading list is up.",
-  "novels": [],
-  "short_works": []
+  "vote_instructions": "Vote for as many novels and short works as you're interested in.",
+  "novels": [
+    {
+      "type": "Novel",
+      "title": "Baby Fights",
+      "author": "Robert Essig (2023)",
+      "pages": "~110 pages",
+      "debut_label": "Debut novel: No",
+      "avg_rating": "3.6\u2605",
+      "theme_fit": 5,
+      "cw_tier": "extreme",
+      "cw_label": "Extreme",
+      "vibe": "A mean little splatterpunk novella about wealthy spectators and a ring where the fighters are babies.",
+      "summary": "Only the very rich can afford a ticket to Baby Fights, an underground ring where two infants go in and only one comes out alive. The first rule is that there are no rules; the only rule is that one must die. Essig turns the premise into a short, nasty look at who pays to be entertained by cruelty.",
+      "warnings": "Infants killing each other, graphic violence, death of babies and children, gore, cruelty as spectator sport.",
+      "origin": "United States",
+      "cw_note": "Draft: built from the publisher blurb and one review. No dedicated warning list exists for this book.",
+      "content_warnings": [
+        {
+          "label": "Babies fighting to the death",
+          "level": "central",
+          "detail": "The whole premise. Infants are made to fight in a ring and every match ends with one baby dead."
+        },
+        {
+          "label": "Death of infants / children",
+          "level": "central",
+          "detail": "Deaths of babies are the main event, not background. If infant death is a hard line for you, skip this one."
+        },
+        {
+          "label": "Graphic violence and gore",
+          "level": "graphic",
+          "detail": "One reviewer says the fights are brutal and shocking but are depicted in detail in only a couple of matches rather than throughout."
+        },
+        {
+          "label": "Cruelty as entertainment / class exploitation",
+          "level": "central",
+          "detail": "Wealthy spectators pay to watch. The book is about that appetite."
+        }
+      ],
+      "cw_not_confirmed": [
+        "Sexual content or sexual violence",
+        "Parental grief or abuse shown on the page",
+        "Animal harm",
+        "Suicide or self-harm"
+      ],
+      "cw_sources": [
+        "Goodreads blurb and genre shelves (Horror, Splatterpunk, Adult, Novella)",
+        "Pop Culture Podium review, Nov 2023"
+      ],
+      "is_winner": false,
+      "age_category": "Adult"
+    },
+    {
+      "type": "Novel",
+      "title": "The Hematophages",
+      "author": "Stephen Kozeniewski (2017)",
+      "pages": "~330 pages",
+      "debut_label": "Debut novel: No",
+      "avg_rating": "3.7\u2605",
+      "theme_fit": 5,
+      "cw_tier": "extreme",
+      "cw_label": "Extreme",
+      "vibe": "Splatterpunk space opera: a salvage run into a planet-sized organism and the pirates who skin people for sport.",
+      "summary": "Doctoral student Paige Ambroziak has never left her deep-space outpost until she is offered a small fortune to join a salvage mission after a legendary lost colony ship. It lies in the blood-like seas of a living, planet-sized organism called a fleshworld, in space crawling with corporate gunships and ghoulish skin-wrapper pirates. The greatest danger, as the blurb puts it, is the crew itself.",
+      "warnings": "Graphic violence and gore, murder, body horror, extortion and piracy, depravity (full list not confirmed).",
+      "origin": "United States",
+      "cw_note": "Draft: only the publisher blurb and reader impressions were found. This is the least-confirmed novel, so treat the list below as a floor, not a ceiling.",
+      "content_warnings": [
+        {
+          "label": "Graphic violence and gore",
+          "level": "graphic",
+          "detail": "The blurb promises no limits to the depravity and violence. The book was a 2018 Splatterpunk Award nominee, per search results."
+        },
+        {
+          "label": "Murder by pirates (skin-wrappers)",
+          "level": "present",
+          "detail": "Pirates murder anyone they cannot extort. The name suggests flaying, but we have not confirmed the on-page detail."
+        },
+        {
+          "label": "Body horror",
+          "level": "present",
+          "detail": "The setting is a living organism with blood-like seas."
+        }
+      ],
+      "cw_not_confirmed": [
+        "Sexual violence",
+        "Child harm",
+        "Animal harm",
+        "Suicide or self-harm",
+        "Slurs or bigotry"
+      ],
+      "cw_sources": [
+        "Goodreads blurb and shelves",
+        "Publisher blurb",
+        "Reader reviews on StoryGraph and Goodreads (impressions only)"
+      ],
+      "is_winner": false,
+      "age_category": "Adult"
+    },
+    {
+      "type": "Novel",
+      "title": "Voracious",
+      "author": "Wrath James White (2013)",
+      "pages": "~130 pages",
+      "debut_label": "Debut novel: No",
+      "avg_rating": "4.0\u2605",
+      "theme_fit": 5,
+      "cw_tier": "extreme",
+      "cw_label": "Extreme",
+      "vibe": "A gross-out creature feature where a weight-loss miracle turns clients into something much hungrier.",
+      "summary": "Dr. Trevor Adams is brilliant and unethical. When a cosmetic clinic hires him to create a weight-loss treatment, he splices pygmy shrew DNA into clients who want to eat anything without gaining a pound. Shrews must eat twice their body weight every day, and they will attack and consume prey much bigger than themselves. When the clients start burning more calories than they can ever eat, Adams realizes he has made one terrible mistake.",
+      "warnings": "Cannibalism, being eaten alive, graphic gore, animal death (pets), body horror, unethical medical experimentation, diet culture.",
+      "origin": "United States",
+      "cw_note": "Draft: built from the blurb and a Hellnotes review. Some warnings are inferred from the premise and are marked as such.",
+      "content_warnings": [
+        {
+          "label": "Cannibalism / being eaten alive",
+          "level": "central",
+          "detail": "Per Hellnotes, victims feast on their loved ones. The blurb describes the transformed attacking and consuming prey far larger than themselves."
+        },
+        {
+          "label": "Death of pets",
+          "level": "present",
+          "detail": "Hellnotes says victims also feast on their pets."
+        },
+        {
+          "label": "Extreme gore",
+          "level": "graphic",
+          "detail": "Hellnotes: dark, gross humor and even darker and grosser violence, with little character development."
+        },
+        {
+          "label": "Body horror / transformation",
+          "level": "central",
+          "detail": "Clients are genetically altered with shrew DNA. The blurb mentions fangs and a paralyzing neurotoxin."
+        },
+        {
+          "label": "Unethical medical experimentation",
+          "level": "central",
+          "detail": "The doctor's ethics are the setup for the whole book."
+        },
+        {
+          "label": "Diet culture / body image",
+          "level": "present",
+          "detail": "Inferred from the premise: wealthy clients pay to eat anything and stay thin. We do not know how it is handled."
+        }
+      ],
+      "cw_not_confirmed": [
+        "Sexual content or sexual violence",
+        "Harm to children",
+        "Racism or slurs",
+        "Eating-disorder content shown directly"
+      ],
+      "cw_sources": [
+        "Goodreads blurb and genre shelves (Splatterpunk, Bizarro)",
+        "Hellnotes review"
+      ],
+      "is_winner": false,
+      "age_category": "Adult"
+    },
+    {
+      "type": "Novel",
+      "title": "Maggie's Grave",
+      "author": "David Sodergren (2020)",
+      "pages": "~230 pages",
+      "debut_label": "Debut novel: No",
+      "avg_rating": "4.0\u2605",
+      "theme_fit": 4,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Gore-soaked Scottish folk horror about a witch who did not stay buried.",
+      "summary": "Auchenmullan, a small Scottish town, has been dying for years; forty-seven residents remain. Near the top of the mountain is a lone grave marked MAGGIE WALL BURIED HERE AS A WITCH. But sometimes the dead do not stay buried, especially when they have unfinished business.",
+      "warnings": "Graphic gore, body horror, death, excrement, sexual content, misogyny and witch persecution themes.",
+      "origin": "United Kingdom",
+      "cw_note": "Draft: the graphic and moderate ratings come from a single StoryGraph reviewer. The themes are from reader highlights.",
+      "content_warnings": [
+        {
+          "label": "Blood and gore",
+          "level": "graphic",
+          "detail": "Rated graphic by a StoryGraph reviewer. The author's own bio calls the book gore-soaked folk horror."
+        },
+        {
+          "label": "Body horror",
+          "level": "graphic",
+          "detail": "Rated graphic by the same reviewer."
+        },
+        {
+          "label": "Death",
+          "level": "graphic",
+          "detail": "Rated graphic by the same reviewer."
+        },
+        {
+          "label": "Excrement",
+          "level": "present",
+          "detail": "Rated moderate by a StoryGraph reviewer."
+        },
+        {
+          "label": "Sexual content",
+          "level": "present",
+          "detail": "Rated moderate by a StoryGraph reviewer."
+        },
+        {
+          "label": "Misogyny / witch persecution",
+          "level": "present",
+          "detail": "Goodreads reader highlights quote passages about men's violence against women and a town's suspicion of a woman living alone. The blurb centers a woman buried as a witch."
+        }
+      ],
+      "cw_not_confirmed": [
+        "Whether the sexual content includes assault",
+        "Harm to children",
+        "Animal harm"
+      ],
+      "cw_sources": [
+        "StoryGraph content-warning review",
+        "Goodreads reader notes",
+        "Goodreads blurb",
+        "Author bio"
+      ],
+      "is_winner": false,
+      "age_category": "Adult"
+    }
+  ],
+  "short_works": [
+    {
+      "type": "Short story",
+      "title": "The Ash of Memory, the Dust of Desire",
+      "author": "Poppy Z. Brite (1991)",
+      "pages": "~30 pages",
+      "debut_label": "Debut book: No",
+      "avg_rating": "3.9\u2605",
+      "theme_fit": 4,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "A bitter, sensual love-triangle story that ends in a derelict factory.",
+      "summary": "A hotel cook, Jonny, his lover Leah, and their friend Cleve are caught in a love triangle. When Leah is pregnant and unsure whose it is, Jonny walks her through a rotting industrial district to a back-alley abortion. The Bram Stoker Award-nominated story first appeared in 1991 and was later collected in Swamp Foetus.",
+      "warnings": "Abortion and fetal tissue, death of a pregnant woman (impalement), decayed corpse of a pregnant teen, explicit sex, jealousy and violent ideation, heavy drinking.",
+      "origin": "United States",
+      "cw_note": "Compiled by reading the story at Nightmare Magazine. I did not read the final paragraph, so one more detail may be missing.",
+      "content_warnings": [
+        {
+          "label": "Abortion",
+          "level": "central",
+          "detail": "Leah seeks an illegal, back-alley abortion. The pregnancy and its unclear paternity drive the plot, and the fetus is described bluntly as a lump of meat."
+        },
+        {
+          "label": "Fetal remains",
+          "level": "present",
+          "detail": "A gobbet of tissue on a hook is described near the end."
+        },
+        {
+          "label": "Death of a pregnant woman",
+          "level": "graphic",
+          "detail": "Leah is lifted and impaled by a machine hook through her back and abdomen. Her blood falls on the narrator."
+        },
+        {
+          "label": "Decayed body of a pregnant teen",
+          "level": "graphic",
+          "detail": "The narrator finds the remains of a girl, not yet sixteen and far along in pregnancy, whose ribcage crumbles when he steps on it."
+        },
+        {
+          "label": "Explicit sex",
+          "level": "graphic",
+          "detail": "A graphic sex scene and sexual fantasies about the lovers. All the sex is consensual."
+        },
+        {
+          "label": "Jealousy and violent ideation",
+          "level": "present",
+          "detail": "Jonny thinks about strangling Leah and Cleve and says he could not keep his hands off her throat. Infidelity runs through the story."
+        },
+        {
+          "label": "Alcohol use",
+          "level": "present",
+          "detail": "Characters drink heavily throughout."
+        },
+        {
+          "label": "Decomposed remains",
+          "level": "mention",
+          "detail": "A decomposed head and a body gnawed by feral dogs are mentioned in passing."
+        }
+      ],
+      "cw_not_confirmed": [
+        "Contents of the final paragraph"
+      ],
+      "cw_sources": [
+        "Full text at Nightmare Magazine (all but the final paragraph read)",
+        "Author Wars and Dark Moon Books bibliography (publication details)"
+      ],
+      "is_winner": false,
+      "age_category": "Adult"
+    },
+    {
+      "type": "Short story",
+      "title": "Coming Soon to a Theater Near You",
+      "author": "David J. Schow (1984)",
+      "pages": "N/A",
+      "debut_label": "Debut book: N/A",
+      "avg_rating": "N/A",
+      "theme_fit": 5,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "A grindhouse horror story from the writer widely credited with coining the term splatterpunk.",
+      "summary": "Set in the Omicron, a no-frills theater described as a normal theater stripped down for combat, with Jack as its viewpoint. First published in 1984 in The Year's Best Horror Stories: Series XIII, and later collected in Seeing Red and DJStories.",
+      "warnings": "Not yet confirmed. See the CW popup.",
+      "origin": "United States",
+      "cw_note": "No warning list found and I could not read the story (only the opening paragraph). The Heavy tier is a placeholder until someone confirms it.",
+      "content_warnings": [],
+      "cw_not_confirmed": [
+        "Everything. This story has not been checked for any content."
+      ],
+      "cw_sources": [
+        "Pseudopod episode 292 (opening paragraph only)",
+        "Author Wars (publication details)"
+      ],
+      "is_winner": false,
+      "age_category": "Adult"
+    },
+    {
+      "type": "Short story",
+      "title": "The Book of Blood",
+      "author": "Clive Barker (1984)",
+      "pages": "N/A",
+      "debut_label": "Debut book: Yes",
+      "avg_rating": "4.0\u2605",
+      "theme_fit": 4,
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "The framing story of Barker's landmark collection, where the dead write their stories into a living man.",
+      "summary": "Mary Florescu hires a fake medium, Simon McNeal, to investigate a haunted house. The ghosts turn on him and carve their stories into his flesh, leaving him a living Book of Blood. The opening piece of Books of Blood, Volume One, it frames the whole series.",
+      "warnings": "Torture and flaying, body mutilation, death (details of other stories in the volume not included).",
+      "origin": "United Kingdom",
+      "series": {
+        "name": "Books of Blood",
+        "books": [
+          "The Book of Blood",
+          "Books of Blood, Volume Two",
+          "Books of Blood, Volume Three",
+          "The Inhuman Condition (Books of Blood #4)"
+        ]
+      },
+      "adaptations": [
+        {
+          "type": "Film",
+          "title": "Book of Blood",
+          "year": 2009
+        }
+      ],
+      "cw_note": "Draft from a plot summary only. This covers just the title story, not the rest of Volume One (StoryGraph reader tags for the whole volume include child death and gun violence).",
+      "content_warnings": [
+        {
+          "label": "Torture / body mutilation",
+          "level": "central",
+          "detail": "The spirits carve words and stories into the medium's body."
+        },
+        {
+          "label": "Flaying",
+          "level": "graphic",
+          "detail": "In the framing story, his intact skin is taken from a suitcase and read."
+        },
+        {
+          "label": "Death",
+          "level": "present",
+          "detail": "He is offered a slow death or a quick one."
+        }
+      ],
+      "cw_not_confirmed": [
+        "Sexual content",
+        "Animal harm",
+        "Slurs"
+      ],
+      "cw_sources": [
+        "Wikipedia plot summary of Book of Blood",
+        "StoryGraph tags (whole-volume level only)"
+      ],
+      "is_winner": false,
+      "age_category": "Adult"
+    }
+  ]
 }

@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Final Girls Book Club · Splatterpunk Picks</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#f54545">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Final Girls Book Club">
+  <meta property="og:title" content="Final Girls Book Club · Splatterpunk Picks">
+  <meta property="og:description" content="January 2027 theme: Splatterpunk. Vote for your favorite novel and short story now.">
+  <meta property="og:image" content="https://finalgirlsbookclub.com/assets/social-card.png?v=0c998924">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://finalgirlsbookclub.com/archive/2027-01-splatterpunk.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Final Girls Book Club · Splatterpunk Picks">
+  <meta name="twitter:description" content="January 2027 theme: Splatterpunk. Vote for your favorite novel and short story now.">
+  <meta name="twitter:image" content="https://finalgirlsbookclub.com/assets/social-card.png?v=0c998924">
+  <style>
+    :root {
+      --bg: #04040a;
+      --bg-alt: #0b0b17;
+      --card-bg: #111221;
+      --accent: #f54545;
+      --accent-soft: #ffb4c8;
+      --accent-warn-soft: #f9d976;
+      --accent-warn-strong: #ff6b6b;
+      --text-main: #f6f6f9;
+      --text-muted: #a2a2bf;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.06) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(245, 69, 69, 0.18) 0, transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(69, 89, 255, 0.14) 0, transparent 55%),
+        #020308;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .book-card.selected {
+      border-color: rgba(245, 69, 69, 0.9);
+      box-shadow:
+        0 0 0 2px rgba(245, 69, 69, 0.6),
+        0 0 18px rgba(245, 69, 69, 0.45),
+        var(--shadow);
+    }
+    .pick-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-soft);
+      margin-bottom: 4px;
+    }
+    .page { width: 100%; max-width: 1040px; }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      header { grid-template-columns: minmax(0, 1fr); }
+    }
+    .title-block { display: flex; flex-direction: column; gap: 10px; }
+    .club-name {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .club-name span { display: inline-block; }
+    .club-name span:first-child { color: var(--accent); }
+    .club-name span:last-child { color: var(--accent-soft); }
+    .subtitle { font-size: 0.95rem; color: var(--text-muted); }
+    .theme-chip {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(120deg, rgba(245, 69, 69, 0.2), rgba(47, 35, 92, 0.7));
+      border: 1px solid rgba(245, 69, 69, 0.65);
+      font-size: 0.86rem;
+    }
+    .theme-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .theme-value { font-weight: 600; }
+    .month-tag { margin-top: 6px; font-size: 0.85rem; color: var(--text-muted); }
+    .coming-soon-banner {
+      margin: 22px 0;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(120deg, rgba(74, 157, 255, 0.16), rgba(155, 107, 255, 0.14));
+      border: 1px solid rgba(74, 157, 255, 0.4);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .coming-soon-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+    .coming-soon-theme { font-weight: 600; }
+    .coming-soon-note { color: var(--text-muted); font-size: 0.85rem; }
+    .month-tag .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      color: var(--accent-soft);
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+    .site-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--accent-soft); }
+    .site-nav a.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent);
+    }
+    .site-nav .visit-counter {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .site-nav .visit-counter {
+      padding: 3px;
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+    .site-nav .visit-counter img { display: block; height: 18px; border-radius: 3px; opacity: 0.9; }
+    .visit-refresh {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .visit-refresh:hover { color: var(--accent-soft); }
+    .visit-refresh.spinning { animation: visit-spin 0.6s linear; }
+    @keyframes visit-spin { to { transform: rotate(360deg); } }
+    .legend-card {
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.06), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(245, 69, 69, 0.18), transparent 55%),
+        var(--bg-alt);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legend-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+    }
+    .badge {
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 4, 16, 0.8);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .badge {
+      white-space: nowrap;
+    }
+    .badge-theme {
+      border-color: rgba(245, 69, 69, 0.7);
+      background: linear-gradient(120deg, rgba(245, 69, 69, 0.2), rgba(245, 69, 69, 0.05));
+      color: var(--accent-soft);
+    }
+    .badge-rating { border-color: rgba(255, 255, 255, 0.12); }
+    .badge-warnings.mild {
+      border-color: rgba(155, 199, 109, 0.7);
+      background: linear-gradient(120deg, rgba(155, 199, 109, 0.22), rgba(25, 50, 25, 0.85));
+      color: #e6fadc;
+    }
+    .badge-warnings.moderate {
+      border-color: rgba(249, 217, 118, 0.85);
+      background: linear-gradient(120deg, rgba(249, 217, 118, 0.2), rgba(60, 48, 16, 0.9));
+      color: #fff3cd;
+    }
+    .badge-warnings.extreme {
+      border-color: rgba(255, 107, 107, 0.9);
+      background: linear-gradient(120deg, rgba(255, 107, 107, 0.26), rgba(60, 10, 14, 0.96));
+      color: #ffe6e6;
+    }
+    .section { margin-top: 26px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+    .section-subtitle { font-size: 0.85rem; color: var(--text-muted); }
+    .books-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .books-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    .book-card {
+      background:
+        radial-gradient(circle at top left, rgba(245, 69, 69, 0.22), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(47, 35, 92, 0.7), transparent 55%),
+        var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .book-title-block { flex: 1; min-width: 0; }
+    .book-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(4, 4, 14, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .hab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px 3px 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 69, 69, 0.14);
+      border: 1px solid rgba(245, 69, 69, 0.5);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+    .hab-badge img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: block;
+    }
+    .book-title { font-size: 1rem; font-weight: 600; }
+    .book-author {
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+      margin-top: 2px;
+    }
+    .book-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .meta-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 6, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .series-pill { position: relative; display: inline-block; margin-top: 6px; margin-right: 6px; }
+    .series-pill summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 6, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .series-pill summary::-webkit-details-marker { display: none; }
+    .series-pill summary::after { content: " \25be"; }
+    .series-pill[open] summary::after { content: " \25b4"; }
+    .series-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 20;
+      min-width: 220px;
+      max-width: 280px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .series-popover-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .series-popover ol,
+    .series-popover ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .series-popover ul { list-style: none; padding-left: 0; }
+    .adaptation-type {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .series-popover li.series-current {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+    .theme-score { text-align: right; font-size: 0.82rem; }
+    .theme-score-label {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .theme-score-value {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    .theme-score-value--text {
+      font-size: 0.86rem;
+      max-width: 140px;
+    }
+    .month-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      padding: 10px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+    }
+    .month-nav a { color: var(--accent-soft); text-decoration: none; }
+    .month-nav a:hover { text-decoration: underline; }
+    .month-nav .nav-index { color: var(--text-muted); }
+    .month-nav .nav-disabled { color: var(--text-muted); opacity: 0.5; }
+    .month-nav .nav-prev { flex: 1; text-align: left; }
+    .month-nav .nav-next { flex: 1; text-align: right; }
+    .vibe {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--accent-warn-soft);
+      margin-top: 2px;
+    }
+    .summary {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+    .origin {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .origin-label {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      color: var(--accent-soft);
+    }
+    .warnings {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 4px;
+      padding-top: 6px;
+    }
+    .warnings-label {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      color: var(--accent-soft);
+    }
+
+    /* Detailed content-warning popup */
+    .cw-trigger { cursor: pointer; font: inherit; }
+    .cw-trigger:hover, .cw-trigger:focus-visible { filter: brightness(1.2); outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+    .cw-info { margin-left: 6px; opacity: 0.85; }
+    .cw-dialog {
+      width: min(560px, calc(100vw - 24px));
+      max-height: calc(100vh - 40px);
+      padding: 18px 18px 14px;
+      border: 1px solid rgba(255, 107, 107, 0.45);
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .cw-dialog::backdrop { background: rgba(0, 0, 0, 0.78); }
+    .cw-dialog-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+    .cw-dialog-kicker { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); }
+    .cw-dialog-title { margin: 2px 0 0; font-size: 1.1rem; }
+    .cw-close { background: none; border: 1px solid var(--border-subtle); color: var(--text-main); border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; line-height: 1; cursor: pointer; flex: none; }
+    .cw-close:hover { border-color: var(--accent); }
+    .cw-note { font-size: 0.8rem; color: var(--accent-warn-soft); margin: 10px 0 0; }
+    .cw-list, .cw-unconfirmed, .cw-sources { list-style: none; margin: 12px 0 0; padding: 0; }
+    .cw-item { border-left: 3px solid var(--border-subtle); padding: 6px 0 6px 10px; margin-bottom: 8px; }
+    .cw-item.cw-central, .cw-item.cw-graphic { border-left-color: var(--accent-warn-strong); }
+    .cw-item.cw-present { border-left-color: var(--accent-warn-soft); }
+    .cw-item.cw-mention { border-left-color: rgba(155, 199, 109, 0.7); }
+    .cw-item-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+    .cw-item-label { font-weight: 600; font-size: 0.9rem; }
+    .cw-level { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .cw-item-detail { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+    .cw-section-title { margin-top: 14px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); }
+    .cw-unconfirmed li, .cw-sources li { font-size: 0.8rem; color: var(--text-muted); padding: 2px 0 2px 12px; position: relative; }
+    .cw-unconfirmed li::before, .cw-sources li::before { content: "\2022"; position: absolute; left: 0; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="site-nav">
+      <a href="../index.html" class="">Current</a>
+      <a href="index.html" class="active">Archive</a>
+      <a href="../stats.html" class="">Stats</a>
+      <a href="../polls.html" class="">Polls</a>
+      <span class="visit-counter">
+        <img id="visitBadge" src="https://api.visitorbadge.io/api/visitors?path=finalgirlsbookclub.moxed42&label=visits&labelColor=%23111221&countColor=%23f54545&style=flat-square" alt="visit count" loading="lazy">
+        <button type="button" class="visit-refresh" id="visitRefresh" aria-label="Refresh visit count" title="Refresh visit count">&#8635;</button>
+      </span>
+    </nav>
+    <script>
+      (function () {
+        var btn = document.getElementById("visitRefresh");
+        var img = document.getElementById("visitBadge");
+        if (!btn || !img) return;
+        var baseSrc = img.src.split("&_=")[0];
+        btn.addEventListener("click", function () {
+          btn.classList.add("spinning");
+          img.src = baseSrc + "&_=" + Date.now();
+          setTimeout(function () { btn.classList.remove("spinning"); }, 600);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        document.addEventListener("click", function (e) {
+          var t = e.target.closest(".cw-trigger");
+          if (t) {
+            var d = document.getElementById(t.getAttribute("data-cw-target"));
+            if (d && d.showModal) d.showModal();
+            return;
+          }
+          if (e.target.closest(".cw-close")) { e.target.closest("dialog").close(); return; }
+          if (e.target.classList && e.target.classList.contains("cw-dialog")) e.target.close();
+        });
+      })();
+    </script>
+    <header>
+      <div class="title-block">
+        <div class="club-name">
+          <span>Final Girls</span> <span>Book Club</span>
+        </div>
+        <p class="subtitle">
+          Monthly horror picks for the mortally curious.
+        </p>
+        <div class="theme-chip">
+          <span class="theme-label">Theme</span>
+          <span class="theme-value">Splatterpunk</span>
+        </div>
+        <p class="month-tag">
+          Current month: <span class="mono">January 2027</span>
+        </p>
+      </div>
+
+      <aside class="legend-card">
+        <div class="legend-title">How to read this page</div>
+        <div class="legend-row">
+          <span class="badge badge-theme">
+            <span class="badge-label">Theme fit</span>
+            1–5 · Fit to the theme.
+          </span>
+        </div>
+        <div class="legend-row">
+          <span class="badge badge-rating">
+            <span class="badge-label">Avg rating</span>
+            Approximate community score.
+          </span>
+        </div>
+        <div class="legend-row">
+          <span class="badge badge-warnings mild">
+            <span class="badge-label">CW: Mild</span>
+            Some disturbing content, but relatively light.
+          </span>
+          <span class="badge badge-warnings moderate">
+            <span class="badge-label">CW: Heavy</span>
+            Graphic scenes or sustained distress.
+          </span>
+          <span class="badge badge-warnings extreme">
+            <span class="badge-label">CW: Extreme</span>
+            Intense, possibly overwhelming.
+          </span>
+        </div>
+      </aside>
+    </header>
+
+
+    <nav class="month-nav">
+      <a class="nav-prev" href="2026-12-dark-fantasy.html">← December 2026</a>
+      <a class="nav-index" href="index.html">All months</a>
+      <span class="nav-next nav-disabled">Most recent →</span>
+    </nav>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Novels</h2>
+        <p class="section-subtitle">Choose one full‑length pick for the month.</p>
+      </div>
+
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Novel</div>
+              <div class="book-title">Baby Fights</div>
+              <div class="book-author">Robert Essig (2023)</div>
+              <div class="book-meta">
+                <span class="meta-pill">~110 pages</span>
+                <span class="meta-pill">Debut novel: No</span>
+                <span class="meta-pill">Avg rating: 3.6★</span>
+              </div>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme fit</div>
+              <div class="theme-score-value">5 / 5</div>
+              <button type="button" class="badge badge-warnings extreme cw-trigger" data-cw-target="cw-baby-fights" aria-haspopup="dialog" title="Tap for detailed content warnings" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Extreme
+                <span class="cw-info" aria-hidden="true">ⓘ</span>
+              </button>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: A mean little splatterpunk novella about wealthy spectators and a ring where the fighters are babies.
+          </p>
+          <p class="summary">
+            Only the very rich can afford a ticket to Baby Fights, an underground ring where two infants go in and only one comes out alive. The first rule is that there are no rules; the only rule is that one must die. Essig turns the premise into a short, nasty look at who pays to be entertained by cruelty.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United States
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Infants killing each other, graphic violence, death of babies and children, gore, cruelty as spectator sport.
+          </p>
+          <dialog class="cw-dialog" id="cw-baby-fights" aria-labelledby="cw-baby-fights-title">
+            <div class="cw-dialog-head">
+              <div>
+                <div class="cw-dialog-kicker">Content warnings</div>
+                <h3 class="cw-dialog-title" id="cw-baby-fights-title">Baby Fights</h3>
+              </div>
+              <button type="button" class="cw-close" aria-label="Close">&times;</button>
+            </div>
+            <span class="badge badge-warnings extreme"><span class="badge-label">CW</span> Extreme</span>
+            <p class="cw-note">Draft: built from the publisher blurb and one review. No dedicated warning list exists for this book.</p>
+            <ul class="cw-list">
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Babies fighting to the death</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">The whole premise. Infants are made to fight in a ring and every match ends with one baby dead.</div>
+              </li>
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Death of infants / children</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">Deaths of babies are the main event, not background. If infant death is a hard line for you, skip this one.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Graphic violence and gore</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">One reviewer says the fights are brutal and shocking but are depicted in detail in only a couple of matches rather than throughout.</div>
+              </li>
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Cruelty as entertainment / class exploitation</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">Wealthy spectators pay to watch. The book is about that appetite.</div>
+              </li>
+            </ul>
+            <div class="cw-section-title">Not confirmed either way</div>
+            <ul class="cw-unconfirmed">
+              <li>Sexual content or sexual violence</li>
+              <li>Parental grief or abuse shown on the page</li>
+              <li>Animal harm</li>
+              <li>Suicide or self-harm</li>
+            </ul>
+            <div class="cw-section-title">Sources</div>
+            <ul class="cw-sources">
+              <li>Goodreads blurb and genre shelves (Horror, Splatterpunk, Adult, Novella)</li>
+              <li>Pop Culture Podium review, Nov 2023</li>
+            </ul>
+          </dialog>
+        </article>
+
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Novel</div>
+              <div class="book-title">The Hematophages</div>
+              <div class="book-author">Stephen Kozeniewski (2017)</div>
+              <div class="book-meta">
+                <span class="meta-pill">~330 pages</span>
+                <span class="meta-pill">Debut novel: No</span>
+                <span class="meta-pill">Avg rating: 3.7★</span>
+              </div>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme fit</div>
+              <div class="theme-score-value">5 / 5</div>
+              <button type="button" class="badge badge-warnings extreme cw-trigger" data-cw-target="cw-the-hematophages" aria-haspopup="dialog" title="Tap for detailed content warnings" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Extreme
+                <span class="cw-info" aria-hidden="true">ⓘ</span>
+              </button>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: Splatterpunk space opera: a salvage run into a planet-sized organism and the pirates who skin people for sport.
+          </p>
+          <p class="summary">
+            Doctoral student Paige Ambroziak has never left her deep-space outpost until she is offered a small fortune to join a salvage mission after a legendary lost colony ship. It lies in the blood-like seas of a living, planet-sized organism called a fleshworld, in space crawling with corporate gunships and ghoulish skin-wrapper pirates. The greatest danger, as the blurb puts it, is the crew itself.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United States
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Graphic violence and gore, murder, body horror, extortion and piracy, depravity (full list not confirmed).
+          </p>
+          <dialog class="cw-dialog" id="cw-the-hematophages" aria-labelledby="cw-the-hematophages-title">
+            <div class="cw-dialog-head">
+              <div>
+                <div class="cw-dialog-kicker">Content warnings</div>
+                <h3 class="cw-dialog-title" id="cw-the-hematophages-title">The Hematophages</h3>
+              </div>
+              <button type="button" class="cw-close" aria-label="Close">&times;</button>
+            </div>
+            <span class="badge badge-warnings extreme"><span class="badge-label">CW</span> Extreme</span>
+            <p class="cw-note">Draft: only the publisher blurb and reader impressions were found. This is the least-confirmed novel, so treat the list below as a floor, not a ceiling.</p>
+            <ul class="cw-list">
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Graphic violence and gore</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">The blurb promises no limits to the depravity and violence. The book was a 2018 Splatterpunk Award nominee, per search results.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Murder by pirates (skin-wrappers)</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Pirates murder anyone they cannot extort. The name suggests flaying, but we have not confirmed the on-page detail.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Body horror</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">The setting is a living organism with blood-like seas.</div>
+              </li>
+            </ul>
+            <div class="cw-section-title">Not confirmed either way</div>
+            <ul class="cw-unconfirmed">
+              <li>Sexual violence</li>
+              <li>Child harm</li>
+              <li>Animal harm</li>
+              <li>Suicide or self-harm</li>
+              <li>Slurs or bigotry</li>
+            </ul>
+            <div class="cw-section-title">Sources</div>
+            <ul class="cw-sources">
+              <li>Goodreads blurb and shelves</li>
+              <li>Publisher blurb</li>
+              <li>Reader reviews on StoryGraph and Goodreads (impressions only)</li>
+            </ul>
+          </dialog>
+        </article>
+
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Novel</div>
+              <div class="book-title">Voracious</div>
+              <div class="book-author">Wrath James White (2013)</div>
+              <div class="book-meta">
+                <span class="meta-pill">~130 pages</span>
+                <span class="meta-pill">Debut novel: No</span>
+                <span class="meta-pill">Avg rating: 4.0★</span>
+              </div>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme fit</div>
+              <div class="theme-score-value">5 / 5</div>
+              <button type="button" class="badge badge-warnings extreme cw-trigger" data-cw-target="cw-voracious" aria-haspopup="dialog" title="Tap for detailed content warnings" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Extreme
+                <span class="cw-info" aria-hidden="true">ⓘ</span>
+              </button>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: A gross-out creature feature where a weight-loss miracle turns clients into something much hungrier.
+          </p>
+          <p class="summary">
+            Dr. Trevor Adams is brilliant and unethical. When a cosmetic clinic hires him to create a weight-loss treatment, he splices pygmy shrew DNA into clients who want to eat anything without gaining a pound. Shrews must eat twice their body weight every day, and they will attack and consume prey much bigger than themselves. When the clients start burning more calories than they can ever eat, Adams realizes he has made one terrible mistake.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United States
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Cannibalism, being eaten alive, graphic gore, animal death (pets), body horror, unethical medical experimentation, diet culture.
+          </p>
+          <dialog class="cw-dialog" id="cw-voracious" aria-labelledby="cw-voracious-title">
+            <div class="cw-dialog-head">
+              <div>
+                <div class="cw-dialog-kicker">Content warnings</div>
+                <h3 class="cw-dialog-title" id="cw-voracious-title">Voracious</h3>
+              </div>
+              <button type="button" class="cw-close" aria-label="Close">&times;</button>
+            </div>
+            <span class="badge badge-warnings extreme"><span class="badge-label">CW</span> Extreme</span>
+            <p class="cw-note">Draft: built from the blurb and a Hellnotes review. Some warnings are inferred from the premise and are marked as such.</p>
+            <ul class="cw-list">
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Cannibalism / being eaten alive</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">Per Hellnotes, victims feast on their loved ones. The blurb describes the transformed attacking and consuming prey far larger than themselves.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Death of pets</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Hellnotes says victims also feast on their pets.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Extreme gore</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">Hellnotes: dark, gross humor and even darker and grosser violence, with little character development.</div>
+              </li>
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Body horror / transformation</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">Clients are genetically altered with shrew DNA. The blurb mentions fangs and a paralyzing neurotoxin.</div>
+              </li>
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Unethical medical experimentation</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">The doctor&#x27;s ethics are the setup for the whole book.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Diet culture / body image</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Inferred from the premise: wealthy clients pay to eat anything and stay thin. We do not know how it is handled.</div>
+              </li>
+            </ul>
+            <div class="cw-section-title">Not confirmed either way</div>
+            <ul class="cw-unconfirmed">
+              <li>Sexual content or sexual violence</li>
+              <li>Harm to children</li>
+              <li>Racism or slurs</li>
+              <li>Eating-disorder content shown directly</li>
+            </ul>
+            <div class="cw-section-title">Sources</div>
+            <ul class="cw-sources">
+              <li>Goodreads blurb and genre shelves (Splatterpunk, Bizarro)</li>
+              <li>Hellnotes review</li>
+            </ul>
+          </dialog>
+        </article>
+
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Novel</div>
+              <div class="book-title">Maggie's Grave</div>
+              <div class="book-author">David Sodergren (2020)</div>
+              <div class="book-meta">
+                <span class="meta-pill">~230 pages</span>
+                <span class="meta-pill">Debut novel: No</span>
+                <span class="meta-pill">Avg rating: 4.0★</span>
+              </div>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme fit</div>
+              <div class="theme-score-value">4 / 5</div>
+              <button type="button" class="badge badge-warnings moderate cw-trigger" data-cw-target="cw-maggie-s-grave" aria-haspopup="dialog" title="Tap for detailed content warnings" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Heavy
+                <span class="cw-info" aria-hidden="true">ⓘ</span>
+              </button>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: Gore-soaked Scottish folk horror about a witch who did not stay buried.
+          </p>
+          <p class="summary">
+            Auchenmullan, a small Scottish town, has been dying for years; forty-seven residents remain. Near the top of the mountain is a lone grave marked MAGGIE WALL BURIED HERE AS A WITCH. But sometimes the dead do not stay buried, especially when they have unfinished business.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United Kingdom
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Graphic gore, body horror, death, excrement, sexual content, misogyny and witch persecution themes.
+          </p>
+          <dialog class="cw-dialog" id="cw-maggie-s-grave" aria-labelledby="cw-maggie-s-grave-title">
+            <div class="cw-dialog-head">
+              <div>
+                <div class="cw-dialog-kicker">Content warnings</div>
+                <h3 class="cw-dialog-title" id="cw-maggie-s-grave-title">Maggie&#x27;s Grave</h3>
+              </div>
+              <button type="button" class="cw-close" aria-label="Close">&times;</button>
+            </div>
+            <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <p class="cw-note">Draft: the graphic and moderate ratings come from a single StoryGraph reviewer. The themes are from reader highlights.</p>
+            <ul class="cw-list">
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Blood and gore</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">Rated graphic by a StoryGraph reviewer. The author&#x27;s own bio calls the book gore-soaked folk horror.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Body horror</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">Rated graphic by the same reviewer.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Death</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">Rated graphic by the same reviewer.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Excrement</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Rated moderate by a StoryGraph reviewer.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Sexual content</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Rated moderate by a StoryGraph reviewer.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Misogyny / witch persecution</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Goodreads reader highlights quote passages about men&#x27;s violence against women and a town&#x27;s suspicion of a woman living alone. The blurb centers a woman buried as a witch.</div>
+              </li>
+            </ul>
+            <div class="cw-section-title">Not confirmed either way</div>
+            <ul class="cw-unconfirmed">
+              <li>Whether the sexual content includes assault</li>
+              <li>Harm to children</li>
+              <li>Animal harm</li>
+            </ul>
+            <div class="cw-section-title">Sources</div>
+            <ul class="cw-sources">
+              <li>StoryGraph content-warning review</li>
+              <li>Goodreads reader notes</li>
+              <li>Goodreads blurb</li>
+              <li>Author bio</li>
+            </ul>
+          </dialog>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Short works &amp; novellas</h2>
+        <p class="section-subtitle">Pick one shorter nightmare to pair with the novel.</p>
+      </div>
+
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Short story</div>
+              <div class="book-title">The Ash of Memory, the Dust of Desire</div>
+              <div class="book-author">Poppy Z. Brite (1991)</div>
+              <div class="book-meta">
+                <span class="meta-pill">~30 pages</span>
+                <span class="meta-pill">Debut book: No</span>
+                <span class="meta-pill">Avg rating: 3.9★</span>
+              </div>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme fit</div>
+              <div class="theme-score-value">4 / 5</div>
+              <button type="button" class="badge badge-warnings moderate cw-trigger" data-cw-target="cw-the-ash-of-memory-the-dust-of-desire" aria-haspopup="dialog" title="Tap for detailed content warnings" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Heavy
+                <span class="cw-info" aria-hidden="true">ⓘ</span>
+              </button>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: A bitter, sensual love-triangle story that ends in a derelict factory.
+          </p>
+          <p class="summary">
+            A hotel cook, Jonny, his lover Leah, and their friend Cleve are caught in a love triangle. When Leah is pregnant and unsure whose it is, Jonny walks her through a rotting industrial district to a back-alley abortion. The Bram Stoker Award-nominated story first appeared in 1991 and was later collected in Swamp Foetus.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United States
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Abortion and fetal tissue, death of a pregnant woman (impalement), decayed corpse of a pregnant teen, explicit sex, jealousy and violent ideation, heavy drinking.
+          </p>
+          <dialog class="cw-dialog" id="cw-the-ash-of-memory-the-dust-of-desire" aria-labelledby="cw-the-ash-of-memory-the-dust-of-desire-title">
+            <div class="cw-dialog-head">
+              <div>
+                <div class="cw-dialog-kicker">Content warnings</div>
+                <h3 class="cw-dialog-title" id="cw-the-ash-of-memory-the-dust-of-desire-title">The Ash of Memory, the Dust of Desire</h3>
+              </div>
+              <button type="button" class="cw-close" aria-label="Close">&times;</button>
+            </div>
+            <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <p class="cw-note">Compiled by reading the story at Nightmare Magazine. I did not read the final paragraph, so one more detail may be missing.</p>
+            <ul class="cw-list">
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Abortion</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">Leah seeks an illegal, back-alley abortion. The pregnancy and its unclear paternity drive the plot, and the fetus is described bluntly as a lump of meat.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Fetal remains</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">A gobbet of tissue on a hook is described near the end.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Death of a pregnant woman</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">Leah is lifted and impaled by a machine hook through her back and abdomen. Her blood falls on the narrator.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Decayed body of a pregnant teen</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">The narrator finds the remains of a girl, not yet sixteen and far along in pregnancy, whose ribcage crumbles when he steps on it.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Explicit sex</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">A graphic sex scene and sexual fantasies about the lovers. All the sex is consensual.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Jealousy and violent ideation</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Jonny thinks about strangling Leah and Cleve and says he could not keep his hands off her throat. Infidelity runs through the story.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Alcohol use</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">Characters drink heavily throughout.</div>
+              </li>
+              <li class="cw-item cw-mention">
+                <div class="cw-item-head"><span class="cw-item-label">Decomposed remains</span><span class="cw-level">Mentioned / brief</span></div>
+                <div class="cw-item-detail">A decomposed head and a body gnawed by feral dogs are mentioned in passing.</div>
+              </li>
+            </ul>
+            <div class="cw-section-title">Not confirmed either way</div>
+            <ul class="cw-unconfirmed">
+              <li>Contents of the final paragraph</li>
+            </ul>
+            <div class="cw-section-title">Sources</div>
+            <ul class="cw-sources">
+              <li>Full text at Nightmare Magazine (all but the final paragraph read)</li>
+              <li>Author Wars and Dark Moon Books bibliography (publication details)</li>
+            </ul>
+          </dialog>
+        </article>
+
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Short story</div>
+              <div class="book-title">Coming Soon to a Theater Near You</div>
+              <div class="book-author">David J. Schow (1984)</div>
+              <div class="book-meta">
+                <span class="meta-pill">N/A</span>
+                <span class="meta-pill">Debut book: N/A</span>
+                <span class="meta-pill">Avg rating: N/A</span>
+              </div>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme fit</div>
+              <div class="theme-score-value">5 / 5</div>
+              <button type="button" class="badge badge-warnings moderate cw-trigger" data-cw-target="cw-coming-soon-to-a-theater-near-you" aria-haspopup="dialog" title="Tap for detailed content warnings" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Heavy
+                <span class="cw-info" aria-hidden="true">ⓘ</span>
+              </button>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: A grindhouse horror story from the writer widely credited with coining the term splatterpunk.
+          </p>
+          <p class="summary">
+            Set in the Omicron, a no-frills theater described as a normal theater stripped down for combat, with Jack as its viewpoint. First published in 1984 in The Year's Best Horror Stories: Series XIII, and later collected in Seeing Red and DJStories.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United States
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Not yet confirmed. See the CW popup.
+          </p>
+          <dialog class="cw-dialog" id="cw-coming-soon-to-a-theater-near-you" aria-labelledby="cw-coming-soon-to-a-theater-near-you-title">
+            <div class="cw-dialog-head">
+              <div>
+                <div class="cw-dialog-kicker">Content warnings</div>
+                <h3 class="cw-dialog-title" id="cw-coming-soon-to-a-theater-near-you-title">Coming Soon to a Theater Near You</h3>
+              </div>
+              <button type="button" class="cw-close" aria-label="Close">&times;</button>
+            </div>
+            <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <p class="cw-note">No warning list found and I could not read the story (only the opening paragraph). The Heavy tier is a placeholder until someone confirms it.</p>
+            <ul class="cw-list">
+
+            </ul>
+            <div class="cw-section-title">Not confirmed either way</div>
+            <ul class="cw-unconfirmed">
+              <li>Everything. This story has not been checked for any content.</li>
+            </ul>
+            <div class="cw-section-title">Sources</div>
+            <ul class="cw-sources">
+              <li>Pseudopod episode 292 (opening paragraph only)</li>
+              <li>Author Wars (publication details)</li>
+            </ul>
+          </dialog>
+        </article>
+
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Short story</div>
+              <div class="book-title">The Book of Blood</div>
+              <div class="book-author">Clive Barker (1984)</div>
+              <div class="book-meta">
+                <span class="meta-pill">N/A</span>
+                <span class="meta-pill">Debut book: Yes</span>
+                <span class="meta-pill">Avg rating: 4.0★</span>
+              </div>
+              <details class="series-pill">
+                <summary>Part of a series</summary>
+                <div class="series-popover">
+                  <div class="series-popover-title">Books of Blood</div>
+                  <ol>
+                    <li class="series-current">The Book of Blood</li>
+                    <li>Books of Blood, Volume Two</li>
+                    <li>Books of Blood, Volume Three</li>
+                    <li>The Inhuman Condition (Books of Blood #4)</li>
+                  </ol>
+                </div>
+              </details>
+              <details class="series-pill adaptation-pill">
+                <summary>🎬 Adapted</summary>
+                <div class="series-popover">
+                  <div class="series-popover-title">Screen adaptations</div>
+                  <ul>
+                    <li><span class="adaptation-type">Film</span> Book of Blood (2009)</li>
+                  </ul>
+                </div>
+              </details>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme fit</div>
+              <div class="theme-score-value">4 / 5</div>
+              <button type="button" class="badge badge-warnings moderate cw-trigger" data-cw-target="cw-the-book-of-blood" aria-haspopup="dialog" title="Tap for detailed content warnings" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Heavy
+                <span class="cw-info" aria-hidden="true">ⓘ</span>
+              </button>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: The framing story of Barker's landmark collection, where the dead write their stories into a living man.
+          </p>
+          <p class="summary">
+            Mary Florescu hires a fake medium, Simon McNeal, to investigate a haunted house. The ghosts turn on him and carve their stories into his flesh, leaving him a living Book of Blood. The opening piece of Books of Blood, Volume One, it frames the whole series.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United Kingdom
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Torture and flaying, body mutilation, death (details of other stories in the volume not included).
+          </p>
+          <dialog class="cw-dialog" id="cw-the-book-of-blood" aria-labelledby="cw-the-book-of-blood-title">
+            <div class="cw-dialog-head">
+              <div>
+                <div class="cw-dialog-kicker">Content warnings</div>
+                <h3 class="cw-dialog-title" id="cw-the-book-of-blood-title">The Book of Blood</h3>
+              </div>
+              <button type="button" class="cw-close" aria-label="Close">&times;</button>
+            </div>
+            <span class="badge badge-warnings moderate"><span class="badge-label">CW</span> Heavy</span>
+            <p class="cw-note">Draft from a plot summary only. This covers just the title story, not the rest of Volume One (StoryGraph reader tags for the whole volume include child death and gun violence).</p>
+            <ul class="cw-list">
+              <li class="cw-item cw-central">
+                <div class="cw-item-head"><span class="cw-item-label">Torture / body mutilation</span><span class="cw-level">Central to the story</span></div>
+                <div class="cw-item-detail">The spirits carve words and stories into the medium&#x27;s body.</div>
+              </li>
+              <li class="cw-item cw-graphic">
+                <div class="cw-item-head"><span class="cw-item-label">Flaying</span><span class="cw-level">Graphic / on the page</span></div>
+                <div class="cw-item-detail">In the framing story, his intact skin is taken from a suitcase and read.</div>
+              </li>
+              <li class="cw-item cw-present">
+                <div class="cw-item-head"><span class="cw-item-label">Death</span><span class="cw-level">Appears</span></div>
+                <div class="cw-item-detail">He is offered a slow death or a quick one.</div>
+              </li>
+            </ul>
+            <div class="cw-section-title">Not confirmed either way</div>
+            <ul class="cw-unconfirmed">
+              <li>Sexual content</li>
+              <li>Animal harm</li>
+              <li>Slurs</li>
+            </ul>
+            <div class="cw-section-title">Sources</div>
+            <ul class="cw-sources">
+              <li>Wikipedia plot summary of Book of Blood</li>
+              <li>StoryGraph tags (whole-volume level only)</li>
+            </ul>
+          </dialog>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
