@@ -17,39 +17,59 @@
       "cw_label": "Extreme",
       "vibe": "A mean little splatterpunk novella about wealthy spectators and a ring where the fighters are babies.",
       "summary": "Only the very rich can afford a ticket to Baby Fights, an underground ring where two infants go in and only one comes out alive. The first rule is that there are no rules; the only rule is that one must die. Essig turns the premise into a short, nasty look at who pays to be entertained by cruelty.",
-      "warnings": "Infants killing each other, graphic violence, death of babies and children, gore, cruelty as spectator sport.",
+      "warnings": "Babies/toddlers fighting to the death, child abuse and child death, kidnapping, torture, trafficking, graphic violence and gore. No sexual assault tags.",
       "origin": "United States",
-      "cw_note": "Draft: built from the publisher blurb and one review. No dedicated warning list exists for this book.",
+      "cw_note": "Draft: StoryGraph tags come from only about 6 reviewers, so treat them as a signal, not a measurement.",
       "content_warnings": [
         {
           "label": "Babies fighting to the death",
           "level": "central",
-          "detail": "The whole premise. Infants are made to fight in a ring and every match ends with one baby dead."
+          "detail": "The whole premise. A wealthy clientele pays to watch toddlers fight to the death in a ring run by three operators."
         },
         {
-          "label": "Death of infants / children",
+          "label": "Child death",
           "level": "central",
-          "detail": "Deaths of babies are the main event, not background. If infant death is a hard line for you, skip this one."
+          "detail": "Tagged graphic by 6 StoryGraph reviewers. Deaths of children are the main event, not background."
+        },
+        {
+          "label": "Child abuse",
+          "level": "central",
+          "detail": "Tagged graphic by 6 StoryGraph reviewers."
+        },
+        {
+          "label": "Kidnapping",
+          "level": "present",
+          "detail": "Tagged by 5 reviewers."
+        },
+        {
+          "label": "Torture",
+          "level": "present",
+          "detail": "Tagged by 3 reviewers."
+        },
+        {
+          "label": "Trafficking",
+          "level": "present",
+          "detail": "Tagged by 2 reviewers."
         },
         {
           "label": "Graphic violence and gore",
           "level": "graphic",
-          "detail": "One reviewer says the fights are brutal and shocking but are depicted in detail in only a couple of matches rather than throughout."
+          "detail": "One blog review says the fights are brutal but depicted in detail in only a couple of matches."
         },
         {
-          "label": "Cruelty as entertainment / class exploitation",
-          "level": "central",
-          "detail": "Wealthy spectators pay to watch. The book is about that appetite."
+          "label": "Sexual assault",
+          "level": "mention",
+          "detail": "No sexual assault, rape, sexual violence or harassment tags (about 6 reviewers)."
         }
       ],
       "cw_not_confirmed": [
-        "Sexual content or sexual violence",
-        "Parental grief or abuse shown on the page",
         "Animal harm",
-        "Suicide or self-harm"
+        "Suicide or self-harm",
+        "Anything the roughly 6 tagging reviewers did not flag"
       ],
       "cw_sources": [
-        "Goodreads blurb and genre shelves (Horror, Splatterpunk, Adult, Novella)",
+        "StoryGraph content-warning tag counts, compiled in the club's splatterpunk nominations doc (2026-12-21)",
+        "Goodreads blurb and genre shelves",
         "Pop Culture Podium review, Nov 2023"
       ],
       "is_winner": false,
@@ -67,19 +87,39 @@
       "cw_label": "Extreme",
       "vibe": "Splatterpunk space opera: a salvage run into a planet-sized organism and the pirates who skin people for sport.",
       "summary": "Doctoral student Paige Ambroziak has never left her deep-space outpost until she is offered a small fortune to join a salvage mission after a legendary lost colony ship. It lies in the blood-like seas of a living, planet-sized organism called a fleshworld, in space crawling with corporate gunships and ghoulish skin-wrapper pirates. The greatest danger, as the blurb puts it, is the crew itself.",
-      "warnings": "Graphic violence and gore, murder, body horror, extortion and piracy, depravity (full list not confirmed).",
+      "warnings": "Graphic gore and violence, cannibalism, addiction and drug abuse, suicide, body horror, murder (single-reviewer tags).",
       "origin": "United States",
-      "cw_note": "Draft: only the publisher blurb and reader impressions were found. This is the least-confirmed novel, so treat the list below as a floor, not a ceiling.",
+      "cw_note": "Draft: every StoryGraph tag below comes from a single reviewer, so confidence is low.",
       "content_warnings": [
         {
           "label": "Graphic violence and gore",
           "level": "graphic",
-          "detail": "The blurb promises no limits to the depravity and violence. The book was a 2018 Splatterpunk Award nominee, per search results."
+          "detail": "The blurb promises no limits to the depravity and violence. The book was a 2018 Splatterpunk Award nominee, and reviewers describe heavy gore."
+        },
+        {
+          "label": "Cannibalism",
+          "level": "present",
+          "detail": "Tagged by one StoryGraph reviewer."
+        },
+        {
+          "label": "Suicide",
+          "level": "present",
+          "detail": "Tagged by one StoryGraph reviewer."
+        },
+        {
+          "label": "Addiction and drug abuse",
+          "level": "present",
+          "detail": "Tagged by one StoryGraph reviewer."
+        },
+        {
+          "label": "Sexual content",
+          "level": "present",
+          "detail": "Tagged moderate by one reviewer. No sexual assault, rape or harassment tags."
         },
         {
           "label": "Murder by pirates (skin-wrappers)",
           "level": "present",
-          "detail": "Pirates murder anyone they cannot extort. The name suggests flaying, but we have not confirmed the on-page detail."
+          "detail": "Pirates murder anyone they cannot extort."
         },
         {
           "label": "Body horror",
@@ -88,16 +128,15 @@
         }
       ],
       "cw_not_confirmed": [
-        "Sexual violence",
+        "Whether there is any sexual violence (none tagged, but only 1 reviewer tagged it)",
         "Child harm",
         "Animal harm",
-        "Suicide or self-harm",
         "Slurs or bigotry"
       ],
       "cw_sources": [
+        "StoryGraph content-warning tag counts, compiled in the club's splatterpunk nominations doc (2026-12-21)",
         "Goodreads blurb and shelves",
-        "Publisher blurb",
-        "Reader reviews on StoryGraph and Goodreads (impressions only)"
+        "Publisher blurb"
       ],
       "is_winner": false,
       "age_category": "Adult"
@@ -114,14 +153,34 @@
       "cw_label": "Extreme",
       "vibe": "A gross-out creature feature where a weight-loss miracle turns clients into something much hungrier.",
       "summary": "Dr. Trevor Adams is brilliant and unethical. When a cosmetic clinic hires him to create a weight-loss treatment, he splices pygmy shrew DNA into clients who want to eat anything without gaining a pound. Shrews must eat twice their body weight every day, and they will attack and consume prey much bigger than themselves. When the clients start burning more calories than they can ever eat, Adams realizes he has made one terrible mistake.",
-      "warnings": "Cannibalism, being eaten alive, graphic gore, animal death (pets), body horror, unethical medical experimentation, diet culture.",
+      "warnings": "Cannibalism, eating disorders and body shaming, graphic gore, sexual assault / sexual violence (tagged once each), animal death (pets), body horror, unethical medical experimentation.",
       "origin": "United States",
-      "cw_note": "Draft: built from the blurb and a Hellnotes review. Some warnings are inferred from the premise and are marked as such.",
+      "cw_note": "Draft: tags come from about 6 StoryGraph reviewers. Some StoryGraph pages titled Voracious show much heavier SA tags; they appear to be a different book and were not used. Please confirm this is the Wrath James White novella.",
       "content_warnings": [
         {
           "label": "Cannibalism / being eaten alive",
           "level": "central",
-          "detail": "Per Hellnotes, victims feast on their loved ones. The blurb describes the transformed attacking and consuming prey far larger than themselves."
+          "detail": "Tagged by 5 StoryGraph reviewers. Per Hellnotes, victims feast on loved ones and pets."
+        },
+        {
+          "label": "Eating disorder",
+          "level": "present",
+          "detail": "Tagged by 4 reviewers."
+        },
+        {
+          "label": "Body shaming and fatphobia",
+          "level": "present",
+          "detail": "Body shaming tagged by 3 reviewers, fatphobia by 3."
+        },
+        {
+          "label": "Sexual assault / sexual violence",
+          "level": "present",
+          "detail": "Each tagged graphic by 1 reviewer. We could not confirm whether this is one scene or where it falls. One reviewer also notes vulgar sexual references."
+        },
+        {
+          "label": "Pedophilia",
+          "level": "mention",
+          "detail": "Tagged minor by 1 reviewer."
         },
         {
           "label": "Death of pets",
@@ -131,7 +190,7 @@
         {
           "label": "Extreme gore",
           "level": "graphic",
-          "detail": "Hellnotes: dark, gross humor and even darker and grosser violence, with little character development."
+          "detail": "Hellnotes: dark, gross humor and even darker and grosser violence."
         },
         {
           "label": "Body horror / transformation",
@@ -142,20 +201,15 @@
           "label": "Unethical medical experimentation",
           "level": "central",
           "detail": "The doctor's ethics are the setup for the whole book."
-        },
-        {
-          "label": "Diet culture / body image",
-          "level": "present",
-          "detail": "Inferred from the premise: wealthy clients pay to eat anything and stay thin. We do not know how it is handled."
         }
       ],
       "cw_not_confirmed": [
-        "Sexual content or sexual violence",
-        "Harm to children",
-        "Racism or slurs",
-        "Eating-disorder content shown directly"
+        "Where the sexual violence falls, or whether it can be skipped",
+        "Harm to children beyond the single pedophilia tag",
+        "Racism or slurs"
       ],
       "cw_sources": [
+        "StoryGraph content-warning tag counts, compiled in the club's splatterpunk nominations doc (2026-12-21)",
         "Goodreads blurb and genre shelves (Splatterpunk, Bizarro)",
         "Hellnotes review"
       ],
@@ -174,14 +228,29 @@
       "cw_label": "Heavy",
       "vibe": "Gore-soaked Scottish folk horror about a witch who did not stay buried.",
       "summary": "Auchenmullan, a small Scottish town, has been dying for years; forty-seven residents remain. Near the top of the mountain is a lone grave marked MAGGIE WALL BURIED HERE AS A WITCH. But sometimes the dead do not stay buried, especially when they have unfinished business.",
-      "warnings": "Graphic gore, body horror, death, excrement, sexual content, misogyny and witch persecution themes.",
+      "warnings": "Sexual violence (about 1 in 8 reviewers flagged it), graphic gore, body horror, misogyny and witch persecution, death, excrement, sexual content.",
       "origin": "United Kingdom",
-      "cw_note": "Draft: the graphic and moderate ratings come from a single StoryGraph reviewer. The themes are from reader highlights.",
+      "cw_note": "Draft: from about 125 StoryGraph reviewers. The sexual violence may be concentrated in the opening witch-trial timeline and may be skippable, but that is unconfirmed.",
       "content_warnings": [
+        {
+          "label": "Sexual violence",
+          "level": "graphic",
+          "detail": "Tagged graphic by 12 reviewers and moderate by 3 (roughly 1 reader in 8). Sexual assault tagged 4 times, rape once and harassment once."
+        },
+        {
+          "label": "Misogyny",
+          "level": "graphic",
+          "detail": "Tagged graphic by 20 reviewers. Reader highlights quote passages about men's violence against women and a town's suspicion of a woman living alone."
+        },
+        {
+          "label": "Witch persecution",
+          "level": "central",
+          "detail": "The book opens in a historical witch-trial timeline before moving to the present. One reviewer calls the opening scene diabolical."
+        },
         {
           "label": "Blood and gore",
           "level": "graphic",
-          "detail": "Rated graphic by a StoryGraph reviewer. The author's own bio calls the book gore-soaked folk horror."
+          "detail": "Rated graphic by a StoryGraph reviewer. The author's bio calls it gore-soaked folk horror, and reviewers call it a campy supernatural slasher."
         },
         {
           "label": "Body horror",
@@ -202,22 +271,17 @@
           "label": "Sexual content",
           "level": "present",
           "detail": "Rated moderate by a StoryGraph reviewer."
-        },
-        {
-          "label": "Misogyny / witch persecution",
-          "level": "present",
-          "detail": "Goodreads reader highlights quote passages about men's violence against women and a town's suspicion of a woman living alone. The blurb centers a woman buried as a witch."
         }
       ],
       "cw_not_confirmed": [
-        "Whether the sexual content includes assault",
+        "Whether the sexual violence is limited to the opening timeline and can be skipped",
         "Harm to children",
         "Animal harm"
       ],
       "cw_sources": [
+        "StoryGraph content-warning tag counts, compiled in the club's splatterpunk nominations doc (2026-12-21)",
         "StoryGraph content-warning review",
-        "Goodreads reader notes",
-        "Goodreads blurb",
+        "Goodreads reader notes and blurb",
         "Author bio"
       ],
       "is_winner": false,
