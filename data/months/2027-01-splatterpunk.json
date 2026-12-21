@@ -386,22 +386,24 @@
       "title": "Coming Soon to a Theater Near You",
       "author": "David J. Schow (1984)",
       "pages": "N/A",
-      "debut_label": "Debut book: N/A",
-      "avg_rating": "N/A",
+      "debut_label": "Debut book: No",
+      "avg_rating": "3.8\u2605",
       "theme_fit": 5,
       "cw_tier": "moderate",
       "cw_label": "Heavy",
       "vibe": "A grindhouse horror story from the writer widely credited with coining the term splatterpunk.",
-      "summary": "Set in the Omicron, a no-frills theater described as a normal theater stripped down for combat, with Jack as its viewpoint. First published in 1984 in The Year's Best Horror Stories: Series XIII, and later collected in Seeing Red and DJStories.",
+      "summary": "Set in the Omicron, a no-frills theater described as a normal theater stripped down for combat, with Jack as its viewpoint. A Twilight Zone Magazine prize-winner first published in 1984, it was reprinted in The Year's Best Horror Stories: Series XIII and collected in Schow's first story collection, Seeing Red, and later in DJStories.",
       "warnings": "Not yet confirmed. See the CW popup.",
       "origin": "United States",
-      "cw_note": "No warning list found and I could not read the story (only the opening paragraph). The Heavy tier is a placeholder until someone confirms it.",
+      "cw_note": "No warning list found anywhere, and I could not read the story (only its opening paragraph). The Heavy tier is a placeholder. A Reactor review calls Schow's theater stories repulsive, flesh-crawling horror, which is tone, not a warning. The 3.8\u2605 is the Seeing Red collection's rating.",
       "content_warnings": [],
       "cw_not_confirmed": [
         "Everything. This story has not been checked for any content."
       ],
       "cw_sources": [
         "Pseudopod episode 292 (opening paragraph only)",
+        "Goodreads: Seeing Red (collection rating and publication details)",
+        "Reactor review of David J. Schow (tone only)",
         "Author Wars (publication details)"
       ],
       "is_winner": false,
@@ -424,7 +426,7 @@
       "cw_label": "Heavy",
       "vibe": "The framing story of Barker's landmark collection, where the dead write their stories into a living man.",
       "summary": "Mary Florescu hires a fake medium, Simon McNeal, to investigate a haunted house. The ghosts turn on him and carve their stories into his flesh, leaving him a living Book of Blood. The opening piece of Books of Blood, Volume One, it frames the whole series.",
-      "warnings": "Torture and flaying, body mutilation, death (details of other stories in the volume not included).",
+      "warnings": "Torture and flaying, body mutilation, death. Sexual-assault content unconfirmed: reader tags for the whole of Volume One include graphic sexual assault, necrophilia and animal abuse.",
       "origin": "United Kingdom",
       "series": {
         "name": "Books of Blood",
@@ -458,23 +460,30 @@
           "label": "Death",
           "level": "present",
           "detail": "He is offered a slow death or a quick one."
+        },
+        {
+          "label": "Eroticized body",
+          "level": "mention",
+          "detail": "One Goodreads reviewer describes the medium's body as presented first as an erotic landscape and then as a horrific object. We could not confirm how explicit this is."
         }
       ],
       "cw_not_confirmed": [
-        "Sexual content",
-        "Animal harm",
+        "Sexual assault (see above)",
+        "Necrophilia (tagged for the collection, not this story)",
+        "Animal abuse (tagged for the collection, not this story)",
         "Slurs"
       ],
       "cw_sources": [
         "Wikipedia plot summary of Book of Blood",
-        "StoryGraph tags (whole-volume level only)"
+        "StoryGraph tags and catalog tags (whole-volume level only)",
+        "Goodreads review noting the erotic framing of the title story"
       ],
       "is_winner": false,
       "age_category": "Adult",
       "sexual_assault": {
-        "level": "none",
-        "summary": "None in the plot summaries I found, but I have not read the story. Other stories in Volume One do have sexual content.",
-        "detail": "None mentioned in the plot summaries I found, but I have not read the full story, so this is unverified. StoryGraph tags for the whole of Volume One include sexual content; those may belong to other stories in the volume."
+        "level": "unknown",
+        "summary": "Not confirmed for this story. Reader tags for the whole of Volume One include graphic sexual assault, but none of the title-story summaries I found mention it.",
+        "detail": "Not confirmed for this story, and I have not read it. One StoryGraph reviewer lists graphic sexual assault, necrophilia, animal abuse and torture for the Books of Blood collection as a whole, and catalog sites tag Volume One for sexual content. Those tags are not broken down by story. None of the plot summaries of the title story mention sexual assault, but that is not proof. One Goodreads reviewer notes that the medium's body is presented first as an erotic landscape, then as a horrific object."
       }
     }
   ]
