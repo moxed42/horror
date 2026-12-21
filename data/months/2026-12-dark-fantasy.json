@@ -20,7 +20,9 @@
       "warnings": "Graphic violence and gore, torture, child abuse (backstory), rape and sexual assault, animal death, body horror.",
       "is_winner": true,
       "origin": "United States",
-      "age_category": "Adult"
+      "age_category": "Adult",
+      "club_rating": 3.5,
+      "club_rating_count": 24
     },
     {
       "type": "Novel",
