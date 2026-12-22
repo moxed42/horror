@@ -299,7 +299,7 @@
         "Goodreads reader notes and blurb",
         "Author bio"
       ],
-      "is_winner": false,
+      "is_winner": true,
       "age_category": "Adult",
       "sexual_assault": {
         "level": "moderate",
@@ -406,7 +406,7 @@
         "Reactor review of David J. Schow (tone only)",
         "Author Wars (publication details)"
       ],
-      "is_winner": false,
+      "is_winner": true,
       "age_category": "Adult",
       "sexual_assault": {
         "level": "unknown",
