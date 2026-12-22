@@ -1,6 +1,11 @@
 {
-  "_note": "The wheel list: numbers 1-36 and their themes. To cross a theme off, add \"used_in\": \"<month slug>\" (e.g. \"2027-02-folk-horror\") to its entry and rebuild. The month file's month_label is shown next to the crossed-off theme.",
+  "_note": "The wheel list: numbers 1-36 and their themes. To cross a theme off, add \"used_in\": \"<month slug>\" (e.g. \"2027-02-folk-horror\") to its entry and rebuild. The month file's month_label is shown next to the crossed-off theme. Number 0 is a one-off (January 2027's Splatterpunk, not on the wheel): it is shown crossed off but not counted in the totals.",
   "themes": [
+    {
+      "number": 0,
+      "theme": "Splatterpunk",
+      "used_in": "2027-01-splatterpunk"
+    },
     {
       "number": 1,
       "theme": "Graphic Novels"

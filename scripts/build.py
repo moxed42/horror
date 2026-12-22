@@ -1341,12 +1341,13 @@ def render_themes_page() -> str:
         slug = t.get("used_in")
         used_html = ""
         cls = "theme-item"
+        counted = t["number"] != 0  # number 0 = one-off, shown but not counted
         if slug:
             month_path = MONTHS_DIR / f"{slug}.json"
             if not month_path.exists():
                 raise ValueError(f"data/themes.json: used_in '{slug}' has no month file")
             label = json.loads(month_path.read_text())["month_label"]
-            used_count += 1
+            used_count += 1 if counted else 0
             cls += " used"
             used_html = f'<span class="theme-used-tag">Picked for {_h.escape(label)}</span>'
         items.append(
@@ -1355,7 +1356,7 @@ def render_themes_page() -> str:
             f'        <span class="theme-body"><span class="theme-name">{_h.escape(t["theme"])}</span>{used_html}</span>\n'
             f'      </li>'
         )
-    total = len(themes)
+    total = sum(1 for t in themes if t["number"] != 0)
     template = (TEMPLATES / "themes.html").read_text()
     replacements = {
         "__THEME_ITEMS__": "\n".join(items),
