@@ -479,7 +479,7 @@ def render_page(
 
     nav_ctx = nav_ctx or {
         "home": "index.html", "archive": "archive/index.html", "stats": "stats.html",
-        "polls": "polls.html", "active": "home",
+        "polls": "polls.html", "themes": "themes.html", "active": "home",
     }
 
     coming_soon_banner = ""
@@ -517,6 +517,8 @@ def render_page(
         "__NAV_ARCHIVE__": nav_ctx["archive"],
         "__NAV_STATS__": nav_ctx["stats"],
         "__NAV_POLLS__": nav_ctx["polls"],
+        "__NAV_THEMES__": nav_ctx["themes"],
+        "__NAV_THEMES_ACTIVE__": "active" if nav_ctx["active"] == "themes" else "",
         "__NAV_HOME_ACTIVE__": "active" if nav_ctx["active"] == "home" else "",
         "__NAV_ARCHIVE_ACTIVE__": "active" if nav_ctx["active"] == "archive" else "",
         "__NAV_STATS_ACTIVE__": "active" if nav_ctx["active"] == "stats" else "",
@@ -1320,6 +1322,56 @@ def render_polls_page() -> str:
     return template
 
 
+THEMES_PATH = REPO_ROOT / "data" / "themes.json"
+
+
+def render_themes_page() -> str:
+    """The theme wheel: every numbered theme, with used ones crossed off.
+    A theme is crossed off when its entry in data/themes.json has `used_in`
+    set to a month slug."""
+    import html as _h
+    data = json.loads(THEMES_PATH.read_text())
+    themes = sorted(data["themes"], key=lambda t: t["number"])
+    numbers = [t["number"] for t in themes]
+    if len(set(numbers)) != len(numbers):
+        raise ValueError("data/themes.json has duplicate numbers")
+    items = []
+    used_count = 0
+    for t in themes:
+        slug = t.get("used_in")
+        used_html = ""
+        cls = "theme-item"
+        if slug:
+            month_path = MONTHS_DIR / f"{slug}.json"
+            if not month_path.exists():
+                raise ValueError(f"data/themes.json: used_in '{slug}' has no month file")
+            label = json.loads(month_path.read_text())["month_label"]
+            used_count += 1
+            cls += " used"
+            used_html = f'<span class="theme-used-tag">Picked for {_h.escape(label)}</span>'
+        items.append(
+            f'      <li class="{cls}" id="theme-{t["number"]}" data-number="{t["number"]}" data-theme="{_h.escape(t["theme"])}">\n'
+            f'        <span class="theme-number">{t["number"]}</span>\n'
+            f'        <span class="theme-body"><span class="theme-name">{_h.escape(t["theme"])}</span>{used_html}</span>\n'
+            f'      </li>'
+        )
+    total = len(themes)
+    template = (TEMPLATES / "themes.html").read_text()
+    replacements = {
+        "__THEME_ITEMS__": "\n".join(items),
+        "__THEME_TOTAL__": str(total),
+        "__THEME_USED__": str(used_count),
+        "__THEME_LEFT__": str(total - used_count),
+        "__THEME_MAX__": str(max(numbers)),
+        "__BASE_URL__": BASE_URL,
+        "__SOCIAL_CARD_URL__": SOCIAL_CARD_URL,
+        "__PAGE_URL__": f"{BASE_URL}themes.html",
+    }
+    for token, value in replacements.items():
+        template = template.replace(token, value)
+    return template
+
+
 def main():
     if len(sys.argv) != 2:
         print(f"Usage: python {sys.argv[0]} data/months/YYYY-MM-slug.json", file=sys.stderr)
@@ -1372,7 +1424,7 @@ def main():
 
     archive_nav_ctx = {
         "home": "../index.html", "archive": "index.html", "stats": "../stats.html",
-        "polls": "../polls.html", "active": "archive",
+        "polls": "../polls.html", "themes": "../themes.html", "active": "archive",
     }
     archive_page_path = ARCHIVE_DIR / f"{month['slug']}.html"
     archive_page_url = f"{BASE_URL}archive/{month['slug']}.html"
@@ -1394,6 +1446,10 @@ def main():
     polls_path = REPO_ROOT / "polls.html"
     polls_path.write_text(render_polls_page())
     print(f"Wrote {polls_path}")
+
+    themes_path = REPO_ROOT / "themes.html"
+    themes_path.write_text(render_themes_page())
+    print(f"Wrote {themes_path}")
 
 
 if __name__ == "__main__":

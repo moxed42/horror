@@ -1,0 +1,150 @@
+{
+  "_note": "The wheel list: numbers 1-36 and their themes. To cross a theme off, add \"used_in\": \"<month slug>\" (e.g. \"2027-02-folk-horror\") to its entry and rebuild. The month file's month_label is shown next to the crossed-off theme.",
+  "themes": [
+    {
+      "number": 1,
+      "theme": "Graphic Novels"
+    },
+    {
+      "number": 2,
+      "theme": "Sci-Fi Horror"
+    },
+    {
+      "number": 3,
+      "theme": "Fantasy Horror"
+    },
+    {
+      "number": 4,
+      "theme": "Folk Horror",
+      "used_in": "2027-02-folk-horror"
+    },
+    {
+      "number": 5,
+      "theme": "Gothic Horror"
+    },
+    {
+      "number": 6,
+      "theme": "Cosmic Horror"
+    },
+    {
+      "number": 7,
+      "theme": "Psychological Horror"
+    },
+    {
+      "number": 8,
+      "theme": "Body Horror"
+    },
+    {
+      "number": 9,
+      "theme": "Weird Fiction Horror"
+    },
+    {
+      "number": 10,
+      "theme": "Disease / Infection / Pandemic Horror"
+    },
+    {
+      "number": 11,
+      "theme": "Erotic Grotesque"
+    },
+    {
+      "number": 12,
+      "theme": "Extreme Horror"
+    },
+    {
+      "number": 13,
+      "theme": "Translated Horror"
+    },
+    {
+      "number": 14,
+      "theme": "Historical Horror"
+    },
+    {
+      "number": 15,
+      "theme": "Dystopian Horror"
+    },
+    {
+      "number": 16,
+      "theme": "Post-Apocalyptic Horror"
+    },
+    {
+      "number": 17,
+      "theme": "Vampires"
+    },
+    {
+      "number": 18,
+      "theme": "Werewolves"
+    },
+    {
+      "number": 19,
+      "theme": "Fairies"
+    },
+    {
+      "number": 20,
+      "theme": "Goblins"
+    },
+    {
+      "number": 21,
+      "theme": "Ghosts / Haunted Houses"
+    },
+    {
+      "number": 22,
+      "theme": "Witches / Occult Horror"
+    },
+    {
+      "number": 23,
+      "theme": "Demonic Possession / Exorcism"
+    },
+    {
+      "number": 24,
+      "theme": "Cult Horror"
+    },
+    {
+      "number": 25,
+      "theme": "Creature / Cryptid Horror"
+    },
+    {
+      "number": 26,
+      "theme": "Aquatic / Ocean Horror"
+    },
+    {
+      "number": 27,
+      "theme": "Nature / Environmental Horror"
+    },
+    {
+      "number": 28,
+      "theme": "Slasher Horror"
+    },
+    {
+      "number": 29,
+      "theme": "Procedural Crime / Investigation Horror"
+    },
+    {
+      "number": 30,
+      "theme": "Domestic Horror"
+    },
+    {
+      "number": 31,
+      "theme": "Medical / Scientific Horror"
+    },
+    {
+      "number": 32,
+      "theme": "Survival Horror"
+    },
+    {
+      "number": 33,
+      "theme": "Cursed Objects / Artifacts"
+    },
+    {
+      "number": 34,
+      "theme": "Weird West"
+    },
+    {
+      "number": 35,
+      "theme": "Small-Town Horror"
+    },
+    {
+      "number": 36,
+      "theme": "Cannibalism Horror"
+    }
+  ]
+}

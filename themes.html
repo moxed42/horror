@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Final Girls Book Club · Theme Wheel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#f54545">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Final Girls Book Club">
+  <meta property="og:title" content="Final Girls Book Club · Theme Wheel">
+  <meta property="og:description" content="Every theme on the wheel, and which ones we have already picked.">
+  <meta property="og:image" content="https://finalgirlsbookclub.com/assets/social-card.png?v=29beef5a">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://finalgirlsbookclub.com/themes.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Final Girls Book Club · Theme Wheel">
+  <meta name="twitter:description" content="Every theme on the wheel, and which ones we have already picked.">
+  <meta name="twitter:image" content="https://finalgirlsbookclub.com/assets/social-card.png?v=29beef5a">
+  <style>
+    :root {
+      --bg: #04040a;
+      --bg-alt: #0b0b17;
+      --card-bg: #111221;
+      --accent: #f54545;
+      --accent-soft: #ffb4c8;
+      --text-main: #f6f6f9;
+      --text-muted: #a2a2bf;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.06) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(245, 69, 69, 0.18) 0, transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(69, 89, 255, 0.14) 0, transparent 55%),
+        #020308;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .page { width: 100%; max-width: 1040px; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+    .site-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--accent-soft); }
+    .site-nav a.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent);
+    }
+    .site-nav .visit-counter {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+    .site-nav .visit-counter img { display: block; height: 18px; border-radius: 3px; opacity: 0.9; }
+    .visit-refresh {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .visit-refresh:hover { color: var(--accent-soft); }
+    .visit-refresh.spinning { animation: visit-spin 0.6s linear; }
+    @keyframes visit-spin { to { transform: rotate(360deg); } }
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 span:first-child { color: var(--accent); }
+    h1 span:last-child { color: var(--accent-soft); }
+    .subtitle { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 6px; }
+    .last-updated { font-size: 0.76rem; color: var(--text-muted); margin-bottom: 14px; }
+    .jump-nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      padding: 8px 10px;
+      margin-bottom: 18px;
+      background: rgba(4, 4, 10, 0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      font-size: 0.78rem;
+    }
+    .jump-nav a { color: var(--text-muted); text-decoration: none; }
+    .jump-nav a:hover { color: var(--accent-soft); }
+    .month-jump-nav {
+      top: 40px;
+      max-height: 64px;
+      overflow-y: auto;
+      font-size: 0.74rem;
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 700px) {
+      .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .stat-card {
+      background:
+        radial-gradient(circle at top left, rgba(245, 69, 69, 0.2), transparent 60%),
+        var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--accent-soft); }
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .fact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 30px;
+    }
+    .subsection-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-soft);
+      margin-bottom: 12px;
+    }
+    .panel {
+      background: var(--bg-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .trend-panel { margin-bottom: 30px; }
+    .trend-chart-row { display: flex; gap: 8px; }
+    .trend-axis {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .trend-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 100px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      flex: 1;
+    }
+    .trend-bar {
+      flex: 1 0 8px;
+      min-width: 8px;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      background: rgba(4, 4, 16, 0.5);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .trend-bar-fill {
+      display: block;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255, 180, 200, 0.9), rgba(245, 69, 69, 0.7));
+    }
+    .trend-caption { margin-top: 8px; font-size: 0.74rem; color: var(--text-muted); }
+    .fact {
+      flex: 1;
+      min-width: 260px;
+      background: rgba(4, 4, 16, 0.6);
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+    .fact .fact-label {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .year-heading {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-soft);
+      margin: 26px 2px 12px;
+    }
+    .year-heading:first-of-type { margin-top: 0; }
+    .poll-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      scroll-margin-top: 60px;
+    }
+    .poll-month { font-weight: 700; font-size: 0.95rem; margin-bottom: 12px; }
+    .poll-month-link { color: var(--text-main); text-decoration: none; }
+    .poll-month-link:hover { color: var(--accent-soft); }
+    .poll-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 700px) {
+      .poll-columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    .poll-column { scroll-margin-top: 60px; }
+    .poll-column-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .poll-type-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 69, 69, 0.14);
+      border: 1px solid rgba(245, 69, 69, 0.4);
+      color: var(--accent-soft);
+    }
+    .poll-turnout { margin-left: auto; font-size: 0.76rem; color: var(--text-muted); }
+    ul.bar-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1fr 90px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+    .bar-label {
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .poll-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 20px;
+      flex: 1 1 auto;
+      cursor: default;
+    }
+    .poll-author {
+      color: var(--text-muted);
+      font-weight: 400;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 0 1 auto;
+      max-width: 30%;
+      min-width: 0;
+    }
+    .poll-winner-tag {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-left: 4px;
+    }
+    .bar-track {
+      background: rgba(4, 4, 16, 0.7);
+      border-radius: var(--radius-pill);
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+    .bar-fill {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(245, 69, 69, 0.55), rgba(255, 180, 200, 0.85));
+      border-radius: var(--radius-pill);
+    }
+    .poll-bar-row.is-winner .bar-fill {
+      background: linear-gradient(90deg, rgba(245, 69, 69, 1), rgba(255, 180, 200, 1));
+    }
+    .poll-bar-row.is-winner .bar-track {
+      height: 14px;
+      border-color: rgba(245, 69, 69, 0.6);
+      box-shadow: 0 0 8px rgba(245, 69, 69, 0.5);
+    }
+    .poll-bar-row.is-winner .bar-label { font-weight: 700; }
+    .bar-count { color: var(--accent-soft); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .note { margin-top: 26px; font-size: 0.78rem; color: var(--text-muted); }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .share-btn:hover, .share-btn:focus-visible { border-color: var(--accent); color: var(--accent-soft); outline: none; }
+    .share-btn.copied { border-color: rgba(155, 199, 109, 0.8); color: #e6fadc; }
+    .site-nav { flex-wrap: wrap; row-gap: 8px; }
+    @media (max-width: 480px) {
+      .share-btn #shareLabel { display: none; }
+      .share-btn.copied #shareLabel { display: inline; }
+    }
+    .wheel-panel { background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px 16px; margin: 16px 0; box-shadow: var(--shadow); }
+    .wheel-stats { font-size: 0.9rem; color: var(--text-muted); }
+    .wheel-stats strong { color: var(--accent-soft); font-size: 1.1rem; }
+    .wheel-tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); }
+    .wheel-lookup input { width: 90px; margin-left: 8px; padding: 6px 10px; font: inherit; color: var(--text-main); background: rgba(4,4,16,0.7); border: 1px solid var(--border-subtle); border-radius: 10px; }
+    .wheel-lookup input:focus { outline: 2px solid var(--accent-soft); outline-offset: 1px; }
+    .wheel-toggle { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+    .wheel-result { margin-top: 10px; font-size: 1.05rem; font-weight: 600; min-height: 1.4em; }
+    .wheel-result.good { color: #e6fadc; }
+    .wheel-result.bad { color: var(--accent-soft); }
+    .theme-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-bottom: 30px; }
+    .theme-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 14px; }
+    .theme-number { flex: none; min-width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(245,69,69,0.16); border: 1px solid rgba(245,69,69,0.6); color: var(--accent-soft); font-weight: 700; }
+    .theme-body { display: flex; flex-direction: column; gap: 2px; }
+    .theme-name { font-weight: 600; }
+    .theme-used-tag { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.04em; }
+    .theme-item.used { opacity: 0.55; }
+    .theme-item.used .theme-name { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+    .theme-item.used .theme-number { background: transparent; border-color: var(--border-subtle); color: var(--text-muted); }
+    .theme-item.picked { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245,69,69,0.45); }
+    .theme-list.hide-used .theme-item.used { display: none; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="site-nav">
+      <a href="index.html">Current</a>
+      <a href="archive/index.html">Archive</a>
+      <a href="stats.html">Stats</a>
+      <a href="polls.html">Polls</a>
+      <a href="themes.html" class="active">Themes</a>
+      <span class="visit-counter">
+        <img id="visitBadge" src="https://api.visitorbadge.io/api/visitors?path=finalgirlsbookclub.moxed42&label=visits&labelColor=%23111221&countColor=%23f54545&style=flat-square" alt="visit count" loading="lazy">
+        <button type="button" class="visit-refresh" id="visitRefresh" aria-label="Refresh visit count" title="Refresh visit count">&#8635;</button>
+      </span>
+      <button type="button" class="share-btn" id="shareBtn" aria-label="Share the Final Girls Book Club link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span id="shareLabel">Share</span>
+      </button>
+    </nav>
+    <script>
+      (function () {
+        var SHARE_URL = "https://finalgirlsbookclub.com/";
+        var btn = document.getElementById("shareBtn");
+        var label = document.getElementById("shareLabel");
+        if (!btn) return;
+        function flash(msg) {
+          label.textContent = msg;
+          btn.classList.add("copied");
+          setTimeout(function () { label.textContent = "Share"; btn.classList.remove("copied"); }, 2000);
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = SHARE_URL; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          if (ok) flash("Copied!"); else window.prompt("Copy this link:", SHARE_URL);
+        }
+        btn.addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: "Final Girls Book Club", text: "Final Girls Book Club: monthly horror picks.", url: SHARE_URL })
+              .catch(function (err) { if (err && err.name !== "AbortError") fallback(); });
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_URL).then(function () { flash("Copied!"); }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var btn = document.getElementById("visitRefresh");
+        var img = document.getElementById("visitBadge");
+        if (!btn || !img) return;
+        var baseSrc = img.src.split("&_=")[0];
+        btn.addEventListener("click", function () {
+          btn.classList.add("spinning");
+          img.src = baseSrc + "&_=" + Date.now();
+          setTimeout(function () { btn.classList.remove("spinning"); }, 600);
+        });
+      })();
+    </script>
+    <h1><span>Final Girls</span> <span>Book Club</span> — Theme Wheel</h1>
+    <p class="last-updated">Spin the wheel, then find your number. Crossed-off themes have already been picked.</p>
+
+    <div class="wheel-panel">
+      <div class="wheel-stats"><strong>35</strong> of 36 themes left · 1 crossed off</div>
+      <div class="wheel-tools">
+        <label class="wheel-lookup">Number spun
+          <input type="number" id="spinNumber" min="1" max="36" inputmode="numeric" placeholder="1-36">
+        </label>
+        <label class="wheel-toggle"><input type="checkbox" id="hideUsed"> Hide crossed-off</label>
+      </div>
+      <div class="wheel-result" id="spinResult" aria-live="polite"></div>
+    </div>
+
+    <ol class="theme-list" id="themeList">
+      <li class="theme-item" id="theme-1" data-number="1" data-theme="Graphic Novels">
+        <span class="theme-number">1</span>
+        <span class="theme-body"><span class="theme-name">Graphic Novels</span></span>
+      </li>
+      <li class="theme-item" id="theme-2" data-number="2" data-theme="Sci-Fi Horror">
+        <span class="theme-number">2</span>
+        <span class="theme-body"><span class="theme-name">Sci-Fi Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-3" data-number="3" data-theme="Fantasy Horror">
+        <span class="theme-number">3</span>
+        <span class="theme-body"><span class="theme-name">Fantasy Horror</span></span>
+      </li>
+      <li class="theme-item used" id="theme-4" data-number="4" data-theme="Folk Horror">
+        <span class="theme-number">4</span>
+        <span class="theme-body"><span class="theme-name">Folk Horror</span><span class="theme-used-tag">Picked for February 2027</span></span>
+      </li>
+      <li class="theme-item" id="theme-5" data-number="5" data-theme="Gothic Horror">
+        <span class="theme-number">5</span>
+        <span class="theme-body"><span class="theme-name">Gothic Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-6" data-number="6" data-theme="Cosmic Horror">
+        <span class="theme-number">6</span>
+        <span class="theme-body"><span class="theme-name">Cosmic Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-7" data-number="7" data-theme="Psychological Horror">
+        <span class="theme-number">7</span>
+        <span class="theme-body"><span class="theme-name">Psychological Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-8" data-number="8" data-theme="Body Horror">
+        <span class="theme-number">8</span>
+        <span class="theme-body"><span class="theme-name">Body Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-9" data-number="9" data-theme="Weird Fiction Horror">
+        <span class="theme-number">9</span>
+        <span class="theme-body"><span class="theme-name">Weird Fiction Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-10" data-number="10" data-theme="Disease / Infection / Pandemic Horror">
+        <span class="theme-number">10</span>
+        <span class="theme-body"><span class="theme-name">Disease / Infection / Pandemic Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-11" data-number="11" data-theme="Erotic Grotesque">
+        <span class="theme-number">11</span>
+        <span class="theme-body"><span class="theme-name">Erotic Grotesque</span></span>
+      </li>
+      <li class="theme-item" id="theme-12" data-number="12" data-theme="Extreme Horror">
+        <span class="theme-number">12</span>
+        <span class="theme-body"><span class="theme-name">Extreme Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-13" data-number="13" data-theme="Translated Horror">
+        <span class="theme-number">13</span>
+        <span class="theme-body"><span class="theme-name">Translated Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-14" data-number="14" data-theme="Historical Horror">
+        <span class="theme-number">14</span>
+        <span class="theme-body"><span class="theme-name">Historical Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-15" data-number="15" data-theme="Dystopian Horror">
+        <span class="theme-number">15</span>
+        <span class="theme-body"><span class="theme-name">Dystopian Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-16" data-number="16" data-theme="Post-Apocalyptic Horror">
+        <span class="theme-number">16</span>
+        <span class="theme-body"><span class="theme-name">Post-Apocalyptic Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-17" data-number="17" data-theme="Vampires">
+        <span class="theme-number">17</span>
+        <span class="theme-body"><span class="theme-name">Vampires</span></span>
+      </li>
+      <li class="theme-item" id="theme-18" data-number="18" data-theme="Werewolves">
+        <span class="theme-number">18</span>
+        <span class="theme-body"><span class="theme-name">Werewolves</span></span>
+      </li>
+      <li class="theme-item" id="theme-19" data-number="19" data-theme="Fairies">
+        <span class="theme-number">19</span>
+        <span class="theme-body"><span class="theme-name">Fairies</span></span>
+      </li>
+      <li class="theme-item" id="theme-20" data-number="20" data-theme="Goblins">
+        <span class="theme-number">20</span>
+        <span class="theme-body"><span class="theme-name">Goblins</span></span>
+      </li>
+      <li class="theme-item" id="theme-21" data-number="21" data-theme="Ghosts / Haunted Houses">
+        <span class="theme-number">21</span>
+        <span class="theme-body"><span class="theme-name">Ghosts / Haunted Houses</span></span>
+      </li>
+      <li class="theme-item" id="theme-22" data-number="22" data-theme="Witches / Occult Horror">
+        <span class="theme-number">22</span>
+        <span class="theme-body"><span class="theme-name">Witches / Occult Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-23" data-number="23" data-theme="Demonic Possession / Exorcism">
+        <span class="theme-number">23</span>
+        <span class="theme-body"><span class="theme-name">Demonic Possession / Exorcism</span></span>
+      </li>
+      <li class="theme-item" id="theme-24" data-number="24" data-theme="Cult Horror">
+        <span class="theme-number">24</span>
+        <span class="theme-body"><span class="theme-name">Cult Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-25" data-number="25" data-theme="Creature / Cryptid Horror">
+        <span class="theme-number">25</span>
+        <span class="theme-body"><span class="theme-name">Creature / Cryptid Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-26" data-number="26" data-theme="Aquatic / Ocean Horror">
+        <span class="theme-number">26</span>
+        <span class="theme-body"><span class="theme-name">Aquatic / Ocean Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-27" data-number="27" data-theme="Nature / Environmental Horror">
+        <span class="theme-number">27</span>
+        <span class="theme-body"><span class="theme-name">Nature / Environmental Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-28" data-number="28" data-theme="Slasher Horror">
+        <span class="theme-number">28</span>
+        <span class="theme-body"><span class="theme-name">Slasher Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-29" data-number="29" data-theme="Procedural Crime / Investigation Horror">
+        <span class="theme-number">29</span>
+        <span class="theme-body"><span class="theme-name">Procedural Crime / Investigation Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-30" data-number="30" data-theme="Domestic Horror">
+        <span class="theme-number">30</span>
+        <span class="theme-body"><span class="theme-name">Domestic Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-31" data-number="31" data-theme="Medical / Scientific Horror">
+        <span class="theme-number">31</span>
+        <span class="theme-body"><span class="theme-name">Medical / Scientific Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-32" data-number="32" data-theme="Survival Horror">
+        <span class="theme-number">32</span>
+        <span class="theme-body"><span class="theme-name">Survival Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-33" data-number="33" data-theme="Cursed Objects / Artifacts">
+        <span class="theme-number">33</span>
+        <span class="theme-body"><span class="theme-name">Cursed Objects / Artifacts</span></span>
+      </li>
+      <li class="theme-item" id="theme-34" data-number="34" data-theme="Weird West">
+        <span class="theme-number">34</span>
+        <span class="theme-body"><span class="theme-name">Weird West</span></span>
+      </li>
+      <li class="theme-item" id="theme-35" data-number="35" data-theme="Small-Town Horror">
+        <span class="theme-number">35</span>
+        <span class="theme-body"><span class="theme-name">Small-Town Horror</span></span>
+      </li>
+      <li class="theme-item" id="theme-36" data-number="36" data-theme="Cannibalism Horror">
+        <span class="theme-number">36</span>
+        <span class="theme-body"><span class="theme-name">Cannibalism Horror</span></span>
+      </li>
+    </ol>
+
+    <script>
+      (function () {
+        var input = document.getElementById("spinNumber");
+        var result = document.getElementById("spinResult");
+        var hide = document.getElementById("hideUsed");
+        var list = document.getElementById("themeList");
+        function clear() {
+          var prev = list.querySelector(".picked");
+          if (prev) prev.classList.remove("picked");
+        }
+        input.addEventListener("input", function () {
+          clear();
+          var n = parseInt(input.value, 10);
+          if (!n) { result.textContent = ""; result.className = "wheel-result"; return; }
+          var li = document.getElementById("theme-" + n);
+          if (!li) { result.textContent = "No theme has that number."; result.className = "wheel-result bad"; return; }
+          li.classList.add("picked");
+          li.scrollIntoView({ block: "center", behavior: "smooth" });
+          if (li.classList.contains("used")) {
+            result.textContent = "#" + n + " " + li.getAttribute("data-theme") + " is already crossed off. Spin again.";
+            result.className = "wheel-result bad";
+          } else {
+            result.textContent = "#" + n + ": " + li.getAttribute("data-theme");
+            result.className = "wheel-result good";
+          }
+        });
+        hide.addEventListener("change", function () { list.classList.toggle("hide-used", hide.checked); });
+      })();
+    </script>
+  </main>
+</body>
+</html>
