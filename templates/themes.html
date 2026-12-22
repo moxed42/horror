@@ -363,12 +363,7 @@
     .wheel-stats { font-size: 0.9rem; color: var(--text-muted); }
     .wheel-stats strong { color: var(--accent-soft); font-size: 1.1rem; }
     .wheel-tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 10px; font-size: 0.85rem; color: var(--text-muted); }
-    .wheel-lookup input { width: 90px; margin-left: 8px; padding: 6px 10px; font: inherit; color: var(--text-main); background: rgba(4,4,16,0.7); border: 1px solid var(--border-subtle); border-radius: 10px; }
-    .wheel-lookup input:focus { outline: 2px solid var(--accent-soft); outline-offset: 1px; }
     .wheel-toggle { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
-    .wheel-result { margin-top: 10px; font-size: 1.05rem; font-weight: 600; min-height: 1.4em; }
-    .wheel-result.good { color: #e6fadc; }
-    .wheel-result.bad { color: var(--accent-soft); }
     .theme-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; margin-bottom: 30px; }
     .theme-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: var(--card-bg); border: 1px solid var(--border-subtle); border-radius: 14px; }
     .theme-number { flex: none; min-width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(245,69,69,0.16); border: 1px solid rgba(245,69,69,0.6); color: var(--accent-soft); font-weight: 700; }
@@ -378,7 +373,7 @@
     .theme-item.used { opacity: 0.55; }
     .theme-item.used .theme-name { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
     .theme-item.used .theme-number { background: transparent; border-color: var(--border-subtle); color: var(--text-muted); }
-    .theme-item.picked { opacity: 1; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(245,69,69,0.45); }
+    
     .theme-list.hide-used .theme-item.used { display: none; }
   </style>
 </head>
@@ -451,12 +446,8 @@
     <div class="wheel-panel">
       <div class="wheel-stats"><strong>__THEME_LEFT__</strong> of __THEME_TOTAL__ themes left · __THEME_USED__ crossed off</div>
       <div class="wheel-tools">
-        <label class="wheel-lookup">Number spun
-          <input type="number" id="spinNumber" min="1" max="__THEME_MAX__" inputmode="numeric" placeholder="1-__THEME_MAX__">
-        </label>
         <label class="wheel-toggle"><input type="checkbox" id="hideUsed"> Hide crossed-off</label>
       </div>
-      <div class="wheel-result" id="spinResult" aria-live="polite"></div>
     </div>
 
     <ol class="theme-list" id="themeList">
@@ -465,30 +456,8 @@ __THEME_ITEMS__
 
     <script>
       (function () {
-        var input = document.getElementById("spinNumber");
-        var result = document.getElementById("spinResult");
         var hide = document.getElementById("hideUsed");
         var list = document.getElementById("themeList");
-        function clear() {
-          var prev = list.querySelector(".picked");
-          if (prev) prev.classList.remove("picked");
-        }
-        input.addEventListener("input", function () {
-          clear();
-          var n = parseInt(input.value, 10);
-          if (!n) { result.textContent = ""; result.className = "wheel-result"; return; }
-          var li = document.getElementById("theme-" + n);
-          if (!li) { result.textContent = "No theme has that number."; result.className = "wheel-result bad"; return; }
-          li.classList.add("picked");
-          li.scrollIntoView({ block: "center", behavior: "smooth" });
-          if (li.classList.contains("used")) {
-            result.textContent = "#" + n + " " + li.getAttribute("data-theme") + " is already crossed off. Spin again.";
-            result.className = "wheel-result bad";
-          } else {
-            result.textContent = "#" + n + ": " + li.getAttribute("data-theme");
-            result.className = "wheel-result good";
-          }
-        });
         hide.addEventListener("change", function () { list.classList.toggle("hide-used", hide.checked); });
       })();
     </script>
