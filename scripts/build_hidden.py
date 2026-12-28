@@ -110,6 +110,8 @@ def transform(page: str, *, prefix: str, active: str, title: str, assets_up: str
     # big title
     page = re.sub(r"<span>Final Girls</span> <span>Book Club</span>",
                   f"<span>{CLUB_WORDS[0]}</span> <span>{CLUB_WORDS[1]}</span>", page)
+    # no "Novels" section header on this site (the cards speak for themselves)
+    page = re.sub(r'      <div class="section-header">.*?</div>\n\n', "", page, count=1, flags=re.S) if 'section-title">Novels' in page else page
     if assets_up:
         page = page.replace("../assets/", assets_up)
     page = page.replace("assets/favicon.svg", f"assets/{FAVICON}")
