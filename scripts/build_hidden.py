@@ -133,6 +133,12 @@ def extras_html(book: dict) -> str:
             f'            <span class="heat-flames">{"🔥" * int(heat)}</span> {int(heat)}/5'
             + (f' — {_h.escape(note)}' if note else "") + "\n          </p>\n"
         )
+    else:
+        out += (
+            '          <p class="origin heat-line">\n'
+            '            <span class="origin-label">Heat:</span>\n'
+            '            Unconfirmed\n          </p>\n'
+        )
     tropes = book.get("tropes")
     if tropes:
         chips = "".join(f'<span class="trope-chip">{_h.escape(t)}</span>' for t in tropes)
