@@ -97,6 +97,22 @@
         ]
       },
       "is_winner": false
+    },
+    {
+      "type": "Novel",
+      "title": "Naughty, Nice, and Krampus Spice",
+      "author": "N/A",
+      "pages": "N/A",
+      "debut_label": "Debut novel: N/A",
+      "avg_rating": null,
+      "book_theme": "Krampus / holiday monster romance (from the cover)",
+      "cw_tier": "moderate",
+      "cw_label": "Unchecked",
+      "vibe": "Not researched yet.",
+      "summary": "Details pending: title is as typed by a club member, and I couldn't find a matching listing. Send the author or a link and this gets filled in.",
+      "warnings": "Not checked yet.",
+      "origin": "N/A",
+      "is_winner": false
     }
   ],
   "short_works": []

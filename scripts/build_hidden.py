@@ -104,7 +104,10 @@ def extras_html(book: dict) -> str:
     out = ""
     heat = book.get("heat")
     if heat is not None:
-        note = book.get("heat_note", "")
+        # romance.io's steam scale (https://www.romance.io/steamrating)
+        scale = {1: "glimpses and kisses", 2: "behind closed doors", 3: "open door",
+                 4: "explicit open door", 5: "explicit and plentiful"}
+        note = book.get("heat_note", scale.get(int(heat), ""))
         out += (
             '          <p class="origin heat-line">\n'
             '            <span class="origin-label">Heat:</span>\n'
