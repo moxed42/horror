@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Final Girls After Dark · Archive</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#e0409a">
+  <style>
+    :root {
+      --bg: #04040a;
+      --accent: #f54545;
+      --accent-soft: #ffb4c8;
+      --text-main: #f6f6f9;
+      --text-muted: #a2a2bf;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --card-bg: #111221;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background: #020308;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .page { width: 100%; max-width: 720px; }
+    h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 span:first-child { color: var(--accent); }
+    h1 span:last-child { color: var(--accent-soft); }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      font-size: 0.82rem;
+    }
+    .site-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--accent-soft); }
+    .site-nav a.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent);
+    }
+    .site-nav .visit-counter {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .site-nav .visit-counter {
+      padding: 3px;
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+    .site-nav .visit-counter img { display: block; height: 18px; border-radius: 3px; opacity: 0.9; }
+    .visit-refresh {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .visit-refresh:hover { color: var(--accent-soft); }
+    .visit-refresh.spinning { animation: visit-spin 0.6s linear; }
+    @keyframes visit-spin { to { transform: rotate(360deg); } }
+    .year-heading {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-soft);
+      margin: 22px 2px 10px;
+    }
+    .year-heading:first-of-type { margin-top: 0; }
+    ul.month-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .month-list li {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      transition: border-color 0.15s ease;
+    }
+    .month-list li:hover { border-color: rgba(245, 69, 69, 0.5); }
+    .month-list a { color: var(--text-main); text-decoration: none; font-weight: 600; }
+    .month-list a:hover { color: var(--accent-soft); }
+    .month-list .no-link { color: var(--text-muted); font-weight: 600; }
+    .month-list .winner {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+    .rating-badge {
+      color: var(--accent-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .rating-count {
+      color: var(--text-muted);
+    }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .share-btn:hover, .share-btn:focus-visible { border-color: var(--accent); color: var(--accent-soft); outline: none; }
+    .share-btn.copied { border-color: rgba(155, 199, 109, 0.8); color: #e6fadc; }
+    .site-nav { flex-wrap: wrap; row-gap: 8px; }
+    @media (max-width: 480px) {
+      .share-btn #shareLabel { display: none; }
+      .share-btn.copied #shareLabel { display: inline; }
+    }
+  
+    :root { --accent: #e0409a; --accent-soft: #ffc2e4;
+      --bg: #12040e; --bg-alt: #1d0818; --card-bg: #230b1d; }
+    body { background: radial-gradient(1100px 600px at 80% -10%, #4a0f3a 0%, transparent 60%),
+                        radial-gradient(900px 500px at 0% 110%, #2a0a3d 0%, transparent 60%), #0d0309 !important; }
+    .club-name, h1 { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .book-card { border-color: #e0409a55 !important; box-shadow: 0 0 28px #e0409a14; }
+    .trope-chip {
+      display: inline-block; margin: 2px 4px 2px 0; padding: 2px 9px;
+      border-radius: 999px; font-size: 0.78rem;
+      border: 1px solid #e0409a88; color: #ffc2e4;
+      background: #e0409a1f;
+    }
+    .heat-line .heat-flames { letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="site-nav">
+      <a href="../index.html">Current</a>
+      <a href="../archive/index.html" class="active">Archive</a>
+      <a href="../tropes.html">Tropes</a>
+      <button type="button" class="share-btn" id="shareBtn" aria-label="Share the Final Girls Book Club link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span id="shareLabel">Share</span>
+      </button>
+    </nav>
+    <script>
+      (function () {
+        var SHARE_URL = "https://finalgirlsbookclub.com/daddy/";
+        var btn = document.getElementById("shareBtn");
+        var label = document.getElementById("shareLabel");
+        if (!btn) return;
+        function flash(msg) {
+          label.textContent = msg;
+          btn.classList.add("copied");
+          setTimeout(function () { label.textContent = "Share"; btn.classList.remove("copied"); }, 2000);
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = SHARE_URL; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          if (ok) flash("Copied!"); else window.prompt("Copy this link:", SHARE_URL);
+        }
+        btn.addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: "Final Girls Book Club", text: "Final Girls After Dark", url: SHARE_URL })
+              .catch(function (err) { if (err && err.name !== "AbortError") fallback(); });
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_URL).then(function () { flash("Copied!"); }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var btn = document.getElementById("visitRefresh");
+        var img = document.getElementById("visitBadge");
+        if (!btn || !img) return;
+        var baseSrc = img.src.split("&_=")[0];
+        btn.addEventListener("click", function () {
+          btn.classList.add("spinning");
+          img.src = baseSrc + "&_=" + Date.now();
+          setTimeout(function () { btn.classList.remove("spinning"); }, 600);
+        });
+      })();
+    </script>
+    <h1><span>Final Girls</span> <span>After Dark</span> — Archive</h1>
+    <h2 class="year-heading">Smut</h2>
+    <ul class="month-list">
+      <li><a href="2027-01-picks.html">Holiday Smut</a><div class="winner">Winner TBD</div></li>
+    </ul>
+
+  </main>
+</body>
+</html>

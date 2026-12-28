@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Final Girls After Dark · Holiday Smut</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#e0409a">
+  <style>
+    :root {
+      --bg: #04040a;
+      --bg-alt: #0b0b17;
+      --card-bg: #111221;
+      --accent: #f54545;
+      --accent-soft: #ffb4c8;
+      --accent-warn-soft: #f9d976;
+      --accent-warn-strong: #ff6b6b;
+      --text-main: #f6f6f9;
+      --text-muted: #a2a2bf;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.06) 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(245, 69, 69, 0.18) 0, transparent 60%),
+        radial-gradient(circle at 100% 0, rgba(69, 89, 255, 0.14) 0, transparent 55%),
+        #020308;
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 24px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .book-card.selected {
+      border-color: rgba(245, 69, 69, 0.9);
+      box-shadow:
+        0 0 0 2px rgba(245, 69, 69, 0.6),
+        0 0 18px rgba(245, 69, 69, 0.45),
+        var(--shadow);
+    }
+    .pick-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-soft);
+      margin-bottom: 4px;
+    }
+    .page { width: 100%; max-width: 1040px; }
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
+    @media (max-width: 800px) {
+      header { grid-template-columns: minmax(0, 1fr); }
+    }
+    .title-block { display: flex; flex-direction: column; gap: 10px; }
+    .club-name {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .club-name span { display: inline-block; }
+    .club-name span:first-child { color: var(--accent); }
+    .club-name span:last-child { color: var(--accent-soft); }
+    .subtitle { font-size: 0.95rem; color: var(--text-muted); }
+    .theme-chip {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(120deg, rgba(245, 69, 69, 0.2), rgba(47, 35, 92, 0.7));
+      border: 1px solid rgba(245, 69, 69, 0.65);
+      font-size: 0.86rem;
+    }
+    .theme-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .theme-value { font-weight: 600; }
+    .month-tag { margin-top: 6px; font-size: 0.85rem; color: var(--text-muted); }
+    .coming-soon-banner {
+      margin: 22px 0;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(120deg, rgba(74, 157, 255, 0.16), rgba(155, 107, 255, 0.14));
+      border: 1px solid rgba(74, 157, 255, 0.4);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+    }
+    .coming-soon-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+    .coming-soon-theme { font-weight: 600; }
+    .coming-soon-note { color: var(--text-muted); font-size: 0.85rem; }
+    .month-tag .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      color: var(--accent-soft);
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      font-size: 0.82rem;
+    }
+    .site-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .site-nav a:hover { color: var(--accent-soft); }
+    .site-nav a.active {
+      color: var(--text-main);
+      border-bottom-color: var(--accent);
+    }
+    .site-nav .visit-counter {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .site-nav .visit-counter {
+      padding: 3px;
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+    .site-nav .visit-counter img { display: block; height: 18px; border-radius: 3px; opacity: 0.9; }
+    .visit-refresh {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .visit-refresh:hover { color: var(--accent-soft); }
+    .visit-refresh.spinning { animation: visit-spin 0.6s linear; }
+    @keyframes visit-spin { to { transform: rotate(360deg); } }
+    .legend-card {
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.06), transparent 60%),
+        radial-gradient(circle at 100% 100%, rgba(245, 69, 69, 0.18), transparent 55%),
+        var(--bg-alt);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legend-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: var(--accent-soft);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+    }
+    .badge {
+      border-radius: var(--radius-pill);
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      border: 1px solid var(--border-subtle);
+      background: rgba(4, 4, 16, 0.8);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .badge-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .badge {
+      white-space: nowrap;
+    }
+    .badge-theme {
+      border-color: rgba(245, 69, 69, 0.7);
+      background: linear-gradient(120deg, rgba(245, 69, 69, 0.2), rgba(245, 69, 69, 0.05));
+      color: var(--accent-soft);
+    }
+    .badge-rating { border-color: rgba(255, 255, 255, 0.12); }
+    .badge-warnings.mild {
+      border-color: rgba(155, 199, 109, 0.7);
+      background: linear-gradient(120deg, rgba(155, 199, 109, 0.22), rgba(25, 50, 25, 0.85));
+      color: #e6fadc;
+    }
+    .badge-warnings.moderate {
+      border-color: rgba(249, 217, 118, 0.85);
+      background: linear-gradient(120deg, rgba(249, 217, 118, 0.2), rgba(60, 48, 16, 0.9));
+      color: #fff3cd;
+    }
+    .badge-warnings.extreme {
+      border-color: rgba(255, 107, 107, 0.9);
+      background: linear-gradient(120deg, rgba(255, 107, 107, 0.26), rgba(60, 10, 14, 0.96));
+      color: #ffe6e6;
+    }
+    .section { margin-top: 26px; }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+    .section-subtitle { font-size: 0.85rem; color: var(--text-muted); }
+    .books-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .books-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+    .book-card {
+      background:
+        radial-gradient(circle at top left, rgba(245, 69, 69, 0.22), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(47, 35, 92, 0.7), transparent 55%),
+        var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .book-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .book-title-block { flex: 1; min-width: 0; }
+    .book-type-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(4, 4, 14, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .hab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px 3px 4px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 69, 69, 0.14);
+      border: 1px solid rgba(245, 69, 69, 0.5);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+    }
+    .hab-badge img {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: block;
+    }
+    .book-title { font-size: 1rem; font-weight: 600; }
+    .book-author {
+      font-size: 0.9rem;
+      color: var(--accent-soft);
+      margin-top: 2px;
+    }
+    .book-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .meta-pill {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 6, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .series-pill { position: relative; display: inline-block; margin-top: 6px; margin-right: 6px; }
+    .series-pill summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(5, 6, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .series-pill summary::-webkit-details-marker { display: none; }
+    .series-pill summary::after { content: " \25be"; }
+    .series-pill[open] summary::after { content: " \25b4"; }
+    .series-popover {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      z-index: 20;
+      min-width: 220px;
+      max-width: 280px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+    }
+    .series-popover-title {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .series-popover ol,
+    .series-popover ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .series-popover ul { list-style: none; padding-left: 0; }
+    .adaptation-type {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .series-popover li.series-current {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+    .theme-score { text-align: right; font-size: 0.82rem; }
+    .theme-score-label {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .theme-score-value {
+      font-weight: 600;
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+    .theme-score-value--text {
+      font-size: 0.86rem;
+      max-width: 140px;
+    }
+    .month-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      padding: 10px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+    }
+    .month-nav a { color: var(--accent-soft); text-decoration: none; }
+    .month-nav a:hover { text-decoration: underline; }
+    .month-nav .nav-index { color: var(--text-muted); }
+    .month-nav .nav-disabled { color: var(--text-muted); opacity: 0.5; }
+    .month-nav .nav-prev { flex: 1; text-align: left; }
+    .month-nav .nav-next { flex: 1; text-align: right; }
+    .vibe {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--accent-warn-soft);
+      margin-top: 2px;
+    }
+    .summary {
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+    .origin {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .origin-label {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      color: var(--accent-soft);
+    }
+    .warnings {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 4px;
+      padding-top: 6px;
+    }
+    .warnings-label {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      color: var(--accent-soft);
+    }
+
+    /* Detailed content-warning popup */
+    .cw-trigger { cursor: pointer; font: inherit; }
+    .cw-trigger:hover, .cw-trigger:focus-visible { filter: brightness(1.2); outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+    .cw-info { margin-left: 6px; opacity: 0.85; }
+    .cw-dialog {
+      width: min(560px, calc(100vw - 24px));
+      max-height: calc(100vh - 40px);
+      padding: 18px 18px 14px;
+      border: 1px solid rgba(255, 107, 107, 0.45);
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      color: var(--text-main);
+      box-shadow: var(--shadow);
+      overflow-y: auto;
+    }
+    .cw-dialog::backdrop { background: rgba(0, 0, 0, 0.78); }
+    .cw-dialog-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+    .cw-dialog-kicker { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); }
+    .cw-dialog-title { margin: 2px 0 0; font-size: 1.1rem; }
+    .cw-close { background: none; border: 1px solid var(--border-subtle); color: var(--text-main); border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; line-height: 1; cursor: pointer; flex: none; }
+    .cw-close:hover { border-color: var(--accent); }
+    .cw-note { font-size: 0.8rem; color: var(--accent-warn-soft); margin: 10px 0 0; }
+    .cw-list, .cw-unconfirmed, .cw-sources { list-style: none; margin: 12px 0 0; padding: 0; }
+    .cw-item { border-left: 3px solid var(--border-subtle); padding: 6px 0 6px 10px; margin-bottom: 8px; }
+    .cw-item.cw-central, .cw-item.cw-graphic { border-left-color: var(--accent-warn-strong); }
+    .cw-item.cw-present { border-left-color: var(--accent-warn-soft); }
+    .cw-item.cw-mention { border-left-color: rgba(155, 199, 109, 0.7); }
+    .cw-item-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; justify-content: space-between; }
+    .cw-item-label { font-weight: 600; font-size: 0.9rem; }
+    .cw-level { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
+    .cw-item-detail { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+    .cw-section-title { margin-top: 14px; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-soft); }
+    .cw-unconfirmed li, .cw-sources li { font-size: 0.8rem; color: var(--text-muted); padding: 2px 0 2px 12px; position: relative; }
+    .cw-unconfirmed li::before, .cw-sources li::before { content: "\2022"; position: absolute; left: 0; }
+    /* Explicit sexual-assault callout */
+    .sa-line { font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.06); margin-top: 4px; padding: 6px 0 0 8px; border-left: 3px solid var(--border-subtle); }
+    .sa-line strong { color: var(--text-main); }
+    .sa-line.sa-none { border-left-color: rgba(155, 199, 109, 0.8); }
+    .sa-line.sa-low, .sa-line.sa-moderate { border-left-color: var(--accent-warn-soft); }
+    .sa-line.sa-high { border-left-color: var(--accent-warn-strong); }
+    .sa-line.sa-unknown { border-left-color: #8a8aa8; }
+    .sa-block { margin: 12px 0 0; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04); border-left: 3px solid var(--border-subtle); }
+    .sa-block.sa-none { border-left-color: rgba(155, 199, 109, 0.8); }
+    .sa-block.sa-low, .sa-block.sa-moderate { border-left-color: var(--accent-warn-soft); }
+    .sa-block.sa-high { border-left-color: var(--accent-warn-strong); }
+    .sa-block.sa-unknown { border-left-color: #8a8aa8; }
+    .sa-block-level { font-weight: 700; font-size: 1rem; margin: 2px 0; }
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      background: rgba(4, 4, 16, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .share-btn:hover, .share-btn:focus-visible { border-color: var(--accent); color: var(--accent-soft); outline: none; }
+    .share-btn.copied { border-color: rgba(155, 199, 109, 0.8); color: #e6fadc; }
+    .site-nav { flex-wrap: wrap; row-gap: 8px; }
+    @media (max-width: 480px) {
+      .share-btn #shareLabel { display: none; }
+      .share-btn.copied #shareLabel { display: inline; }
+    }
+  
+    :root { --accent: #e0409a; --accent-soft: #ffc2e4;
+      --bg: #12040e; --bg-alt: #1d0818; --card-bg: #230b1d; }
+    body { background: radial-gradient(1100px 600px at 80% -10%, #4a0f3a 0%, transparent 60%),
+                        radial-gradient(900px 500px at 0% 110%, #2a0a3d 0%, transparent 60%), #0d0309 !important; }
+    .club-name, h1 { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .book-card { border-color: #e0409a55 !important; box-shadow: 0 0 28px #e0409a14; }
+    .trope-chip {
+      display: inline-block; margin: 2px 4px 2px 0; padding: 2px 9px;
+      border-radius: 999px; font-size: 0.78rem;
+      border: 1px solid #e0409a88; color: #ffc2e4;
+      background: #e0409a1f;
+    }
+    .heat-line .heat-flames { letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="site-nav">
+      <a href="../index.html">Current</a>
+      <a href="../archive/index.html" class="active">Archive</a>
+      <a href="../tropes.html">Tropes</a>
+      <button type="button" class="share-btn" id="shareBtn" aria-label="Share the Final Girls Book Club link">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span id="shareLabel">Share</span>
+      </button>
+    </nav>
+    <script>
+      (function () {
+        var SHARE_URL = "https://finalgirlsbookclub.com/daddy/";
+        var btn = document.getElementById("shareBtn");
+        var label = document.getElementById("shareLabel");
+        if (!btn) return;
+        function flash(msg) {
+          label.textContent = msg;
+          btn.classList.add("copied");
+          setTimeout(function () { label.textContent = "Share"; btn.classList.remove("copied"); }, 2000);
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = SHARE_URL; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          if (ok) flash("Copied!"); else window.prompt("Copy this link:", SHARE_URL);
+        }
+        btn.addEventListener("click", function () {
+          if (navigator.share) {
+            navigator.share({ title: "Final Girls Book Club", text: "Final Girls After Dark", url: SHARE_URL })
+              .catch(function (err) { if (err && err.name !== "AbortError") fallback(); });
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(SHARE_URL).then(function () { flash("Copied!"); }, fallback);
+          } else {
+            fallback();
+          }
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var btn = document.getElementById("visitRefresh");
+        var img = document.getElementById("visitBadge");
+        if (!btn || !img) return;
+        var baseSrc = img.src.split("&_=")[0];
+        btn.addEventListener("click", function () {
+          btn.classList.add("spinning");
+          img.src = baseSrc + "&_=" + Date.now();
+          setTimeout(function () { btn.classList.remove("spinning"); }, 600);
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        document.addEventListener("click", function (e) {
+          var t = e.target.closest(".cw-trigger");
+          if (t) {
+            var d = document.getElementById(t.getAttribute("data-cw-target"));
+            if (d && d.showModal) d.showModal();
+            return;
+          }
+          if (e.target.closest(".cw-close")) { e.target.closest("dialog").close(); return; }
+          if (e.target.classList && e.target.classList.contains("cw-dialog")) e.target.close();
+        });
+      })();
+    </script>
+    <header>
+      <div class="title-block">
+        <div class="club-name">
+          <span>Final Girls</span> <span>After Dark</span>
+        </div>
+        <p class="subtitle">
+          The after-hours picks. Not on the main page.
+        </p>
+        <p class="month-tag">
+          Current month: <span class="mono">Holiday Smut</span>
+        </p>
+      </div>
+
+      <aside class="legend-card">
+        <div class="legend-title">How to read this page</div>
+        <div class="legend-row">
+          <span class="badge badge-rating">
+            <span class="badge-label">Avg rating</span>
+            Approximate community score.
+          </span>
+        </div>
+        <div class="legend-row">
+          <span class="badge badge-warnings mild">
+            <span class="badge-label">CW: Mild</span>
+            Some disturbing content, but relatively light.
+          </span>
+          <span class="badge badge-warnings moderate">
+            <span class="badge-label">CW: Heavy</span>
+            Graphic scenes or sustained distress.
+          </span>
+          <span class="badge badge-warnings extreme">
+            <span class="badge-label">CW: Extreme</span>
+            Intense, possibly overwhelming.
+          </span>
+        </div>
+      </aside>
+    </header>
+
+
+    <nav class="month-nav">
+      <span class="nav-prev nav-disabled">← Start of archive</span>
+      <a class="nav-index" href="index.html">All months</a>
+      <span class="nav-next nav-disabled">Most recent →</span>
+    </nav>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Novels</h2>
+        <p class="section-subtitle">Pick your favorite way to be naughty.</p>
+      </div>
+
+      <div class="books-grid">
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Novel</div>
+              <div class="book-title">House of Crimson Hearts</div>
+              <div class="book-author">Ruby Roe (2024)</div>
+              <div class="book-meta">
+                <span class="meta-pill">~430 pages</span>
+                <span class="meta-pill">Debut novel: N/A</span>
+                <span class="meta-pill">Avg rating: 4.0★</span>
+              </div>
+              <details class="series-pill">
+                <summary>Part of a series</summary>
+                <div class="series-popover">
+                  <div class="series-popover-title">Kingdom of Immortal Lovers</div>
+                  <ol>
+                    <li class="series-current">House of Crimson Hearts</li>
+                    <li>House of Crimson Kisses</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme</div>
+              <div class="theme-score-value theme-score-value--text">Sapphic vampire fantasy romance</div>
+              <div class="badge badge-warnings moderate" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Heavy
+              </div>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: Very steamy lesbian vampire romance with a bratty-bedroom, royal-court edge.
+          </p>
+          <p class="summary">
+            First in the Kingdom of Immortal Lovers series. A present-day enemies-to-lovers vampire romance runs alongside a sweeter historical love story. 18+ only.
+          </p>
+          <p class="origin heat-line">
+            <span class="origin-label">Heat:</span>
+            <span class="heat-flames">🔥🔥🔥🔥🔥</span> 5/5 — explicit and plentiful (romance.io 5/5)
+          </p>
+          <p class="origin">
+            <span class="origin-label">Tropes:</span>
+            <span class="trope-chip">Enemies to lovers</span><span class="trope-chip">Second chance</span><span class="trope-chip">Royals</span><span class="trope-chip">Multiple POV &amp; timelines</span><span class="trope-chip">Forced proximity</span><span class="trope-chip">Hurt/comfort</span><span class="trope-chip">Exhibitionism</span>
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United Kingdom (Ruby Roe is a pen name of Sacha Black; country not confirmed)
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Draft, from romance.io tags: substance abuse, torture of side characters, graphic violence, queerphobia, body betrayal. romance.io says to also check the author's own list.
+          </p>
+        </article>
+
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Novel</div>
+              <div class="book-title">The Wolf King</div>
+              <div class="book-author">Lauren Palphreyman (2023)</div>
+              <div class="book-meta">
+                <span class="meta-pill">~480 pages</span>
+                <span class="meta-pill">Debut novel: N/A</span>
+                <span class="meta-pill">Avg rating: 4.1★</span>
+              </div>
+              <details class="series-pill">
+                <summary>Part of a series</summary>
+                <div class="series-popover">
+                  <div class="series-popover-title">The Wolf King</div>
+                  <ol>
+                    <li class="series-current">The Wolf King</li>
+                    <li>The Night Prince</li>
+                    <li>The Wolf Queen</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme</div>
+              <div class="theme-score-value theme-score-value--text">Werewolves (fantasy romance)</div>
+              <div class="badge badge-warnings moderate" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Heavy
+              </div>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: Big-feelings werewolf romantasy; readers compare it to ACOTAR.
+          </p>
+          <p class="summary">
+            Princess Aurora, facing an arranged marriage, spares a young werewolf at a dog fight. Callum, the alpha who meant to kill him, kidnaps her and takes her north, where he thinks she can help win a war against humans.
+          </p>
+          <p class="origin heat-line">
+            <span class="origin-label">Heat:</span>
+            <span class="heat-flames">🔥🔥🔥🔥</span> 4/5 — explicit open door (romance.io 4/5)
+          </p>
+          <p class="origin">
+            <span class="origin-label">Tropes:</span>
+            <span class="trope-chip">Enemies to lovers</span><span class="trope-chip">Forbidden love</span><span class="trope-chip">Forced proximity</span><span class="trope-chip">Fake relationship</span><span class="trope-chip">Arranged marriage</span><span class="trope-chip">Love triangle</span><span class="trope-chip">Alpha male</span><span class="trope-chip">Virgin heroine</span>
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United Kingdom (author's country not confirmed)
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Draft, from romance.io tags (user-submitted): misogyny, abuse, past abuse, graphic violence, torture of side characters, death/grief, past child abuse.
+          </p>
+        </article>
+
+        <article class="book-card">
+          <div class="book-header">
+            <div class="book-title-block">
+              <div class="book-type-tag">Novel</div>
+              <div class="book-title">Getting Kinky With Krampus</div>
+              <div class="book-author">Tabitha Lovelace</div>
+              <div class="book-meta">
+                <span class="meta-pill">N/A</span>
+                <span class="meta-pill">Debut novel: N/A</span>
+                <span class="meta-pill">Avg rating: 3.3★</span>
+              </div>
+              <details class="series-pill">
+                <summary>Part of a series</summary>
+                <div class="series-popover">
+                  <div class="series-popover-title">Monster Smut</div>
+                  <ol>
+                    <li>Getting Freaky With Frankenstein</li>
+                    <li class="series-current">Getting Kinky With Krampus</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+            <div class="theme-score">
+              <div class="theme-score-label">Theme</div>
+              <div class="theme-score-value theme-score-value--text">Krampus / monster romance</div>
+              <div class="badge badge-warnings moderate" style="margin-top:6px;">
+                <span class="badge-label">CW</span>
+                Unchecked
+              </div>
+
+            </div>
+          </div>
+          <p class="vibe">
+            Vibe: Cheeky, explicit holiday monster smut with a retro pin-up cover.
+          </p>
+          <p class="summary">
+            A sexually explicit Christmas romance with Krampus, book 2 in the Monster Smut series.
+          </p>
+          <p class="origin">
+            <span class="origin-label">Origin:</span>
+            United States (author is based in Los Angeles)
+          </p>
+          <p class="warnings">
+            <span class="warnings-label">Content warnings:</span>
+            Not checked yet. The listing says 18+ only and that the book opens with a content warning. No romance.io page found, so heat level and tropes are unconfirmed.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

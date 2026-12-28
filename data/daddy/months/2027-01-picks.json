@@ -1,0 +1,103 @@
+{
+  "slug": "2027-01-picks",
+  "month_label": "Holiday Smut",
+  "subtitle": "The after-hours picks. Not on the main page.",
+  "vote_instructions": "Vote for as many as you're interested in.",
+  "novels_subtitle": "Pick your favorite way to be naughty.",
+  "novels": [
+    {
+      "type": "Novel",
+      "title": "House of Crimson Hearts",
+      "author": "Ruby Roe (2024)",
+      "pages": "~430 pages",
+      "debut_label": "Debut novel: N/A",
+      "avg_rating": "4.0\u2605",
+      "book_theme": "Sapphic vampire fantasy romance",
+      "heat": 5,
+      "heat_note": "explicit and plentiful (romance.io 5/5)",
+      "tropes": [
+        "Enemies to lovers",
+        "Second chance",
+        "Royals",
+        "Multiple POV & timelines",
+        "Forced proximity",
+        "Hurt/comfort",
+        "Exhibitionism"
+      ],
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Very steamy lesbian vampire romance with a bratty-bedroom, royal-court edge.",
+      "summary": "First in the Kingdom of Immortal Lovers series. A present-day enemies-to-lovers vampire romance runs alongside a sweeter historical love story. 18+ only.",
+      "warnings": "Draft, from romance.io tags: substance abuse, torture of side characters, graphic violence, queerphobia, body betrayal. romance.io says to also check the author's own list.",
+      "origin": "United Kingdom (Ruby Roe is a pen name of Sacha Black; country not confirmed)",
+      "series": {
+        "name": "Kingdom of Immortal Lovers",
+        "books": [
+          "House of Crimson Hearts",
+          "House of Crimson Kisses"
+        ]
+      },
+      "is_winner": false
+    },
+    {
+      "type": "Novel",
+      "title": "The Wolf King",
+      "author": "Lauren Palphreyman (2023)",
+      "pages": "~480 pages",
+      "debut_label": "Debut novel: N/A",
+      "avg_rating": "4.1\u2605",
+      "book_theme": "Werewolves (fantasy romance)",
+      "heat": 4,
+      "heat_note": "explicit open door (romance.io 4/5)",
+      "tropes": [
+        "Enemies to lovers",
+        "Forbidden love",
+        "Forced proximity",
+        "Fake relationship",
+        "Arranged marriage",
+        "Love triangle",
+        "Alpha male",
+        "Virgin heroine"
+      ],
+      "cw_tier": "moderate",
+      "cw_label": "Heavy",
+      "vibe": "Big-feelings werewolf romantasy; readers compare it to ACOTAR.",
+      "summary": "Princess Aurora, facing an arranged marriage, spares a young werewolf at a dog fight. Callum, the alpha who meant to kill him, kidnaps her and takes her north, where he thinks she can help win a war against humans.",
+      "warnings": "Draft, from romance.io tags (user-submitted): misogyny, abuse, past abuse, graphic violence, torture of side characters, death/grief, past child abuse.",
+      "origin": "United Kingdom (author's country not confirmed)",
+      "series": {
+        "name": "The Wolf King",
+        "books": [
+          "The Wolf King",
+          "The Night Prince",
+          "The Wolf Queen"
+        ]
+      },
+      "is_winner": false
+    },
+    {
+      "type": "Novel",
+      "title": "Getting Kinky With Krampus",
+      "author": "Tabitha Lovelace",
+      "pages": "N/A",
+      "debut_label": "Debut novel: N/A",
+      "avg_rating": "3.3\u2605",
+      "book_theme": "Krampus / monster romance",
+      "cw_tier": "moderate",
+      "cw_label": "Unchecked",
+      "vibe": "Cheeky, explicit holiday monster smut with a retro pin-up cover.",
+      "summary": "A sexually explicit Christmas romance with Krampus, book 2 in the Monster Smut series.",
+      "warnings": "Not checked yet. The listing says 18+ only and that the book opens with a content warning. No romance.io page found, so heat level and tropes are unconfirmed.",
+      "origin": "United States (author is based in Los Angeles)",
+      "series": {
+        "name": "Monster Smut",
+        "books": [
+          "Getting Freaky With Frankenstein",
+          "Getting Kinky With Krampus"
+        ]
+      },
+      "is_winner": false
+    }
+  ],
+  "short_works": []
+}
