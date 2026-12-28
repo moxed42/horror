@@ -41,7 +41,7 @@ URL = f"{build.BASE_URL}{HIDDEN_DIR}/"
 
 _CARD = ROOT / "assets" / "after-dark-card.png"
 CARD_URL = f"{build.BASE_URL}assets/after-dark-card.png?v={hashlib.md5(_CARD.read_bytes()).hexdigest()[:8]}"
-PREVIEW_DESC = "Monster romance book club picks. 18+."
+PREVIEW_DESC = "After-hours book club picks. 18+."
 FAVICON = "after-dark-favicon.svg"
 
 build.MONTHS_DIR = MONTHS  # load_month/find_next_coming_soon/archive index read this

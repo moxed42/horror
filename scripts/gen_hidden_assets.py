@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_social_card import ASSETS, find_chrome  # noqa: E402
 
-TAGLINE = sys.argv[1] if len(sys.argv) > 1 else "Monster romance book club · 18+"
+TAGLINE = sys.argv[1] if len(sys.argv) > 1 else "After-hours book club · 18+"
 chrome = find_chrome()
 
 
