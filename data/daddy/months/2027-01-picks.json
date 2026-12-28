@@ -116,20 +116,28 @@
       ]
     },
     {
-      "type": "Novel",
+      "type": "Novella",
       "title": "Naughty, Nice, and Krampus Spice",
       "author": "Maxym M. Martineau (2026)",
-      "pages": "N/A",
+      "pages": "~150 pages",
       "debut_label": "Debut novel: N/A",
-      "avg_rating": null,
-      "book_theme": "Krampus / holiday monster romance",
+      "avg_rating": "3.9\u2605",
+      "book_theme": "Witchy Krampus holiday monster romance",
       "cw_tier": "moderate",
       "cw_label": "Unchecked",
-      "vibe": "Snow-globe cover, a horned Krampus and a mistletoe-wielding heroine. Tone not researched yet.",
-      "summary": "A holiday romance with Krampus. Amazon lists it with a 3 November 2026 date. No synopsis found yet, so there is no plot summary on this card.",
-      "warnings": "Not checked yet. No romance.io or Goodreads page found, so heat level, tropes and warnings are all pending.",
+      "vibe": "Cozy-meets-naughty Christmas novella: tipsy witch sisters, a spell that actually works, and Krampus who can't leave until it's fulfilled.",
+      "summary": "Morgan DeLangue, eldest of the witchy DeLangue sisters, ends up entangled with Krampus after a Christmas sex spell, cooked up over too many Christmas Mules, works. He can't leave until the spell's requirements are fulfilled, and Christmas Eve is ticking closer. The closer they get, the more they wonder if meeting once a year is enough.",
+      "warnings": "Not itemized yet. The blurb says to review the content warnings before reading, but I couldn't reach the author's list. Check the front of the book.",
       "origin": "N/A",
-      "is_winner": false
+      "is_winner": false,
+      "tropes": [
+        "Monster romance",
+        "Witches & magic",
+        "Sex spell gone wrong",
+        "Forced proximity",
+        "Holiday romance",
+        "Novella"
+      ]
     }
   ],
   "short_works": []
