@@ -111,7 +111,9 @@
         "Witches & magic",
         "BDSM",
         "Power play"
-      ]
+      ],
+      "heat": 5,
+      "heat_note": "explicit and plentiful (estimated)"
     },
     {
       "type": "Novella",
@@ -134,7 +136,9 @@
         "Sex spell gone wrong",
         "Forced proximity",
         "Holiday romance"
-      ]
+      ],
+      "heat": 5,
+      "heat_note": "explicit and plentiful (estimated)"
     }
   ],
   "short_works": []
