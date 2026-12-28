@@ -32,10 +32,17 @@ CLUB_WORDS = ("Final Girls", "After Dark")  # big title on each page
 ACCENT, ACCENT_SOFT = "#e0409a", "#ffc2e4"
 # -----------------------------------------------------------------------------
 
+import hashlib  # noqa: E402
+
 ROOT = build.REPO_ROOT
 OUT = ROOT / HIDDEN_DIR
 MONTHS = ROOT / "data" / HIDDEN_DIR / "months"
 URL = f"{build.BASE_URL}{HIDDEN_DIR}/"
+
+_CARD = ROOT / "assets" / "after-dark-card.png"
+CARD_URL = f"{build.BASE_URL}assets/after-dark-card.png?v={hashlib.md5(_CARD.read_bytes()).hexdigest()[:8]}"
+PREVIEW_DESC = "Monster romance book club picks. 18+."
+FAVICON = "after-dark-favicon.svg"
 
 build.MONTHS_DIR = MONTHS  # load_month/find_next_coming_soon/archive index read this
 
@@ -85,8 +92,16 @@ def transform(page: str, *, prefix: str, active: str, title: str, assets_up: str
     # share button points at the hidden URL
     page = swap(page, 'var SHARE_URL = "https://finalgirlsbookclub.com/";', f'var SHARE_URL = "{URL}";')
     page = swap(page, "Final Girls Book Club: monthly horror picks.", "Final Girls After Dark")
-    # no link-preview metadata; ask crawlers not to index
-    page = re.sub(r'  <meta (?:property="og:|name="twitter:)[^>]*>\n', "", page)
+    # link preview: own card/title/description (the main site's card is never used here);
+    # crawlers are asked not to index
+    page = page.replace(build.SOCIAL_CARD_URL, CARD_URL)
+    page = swap(page, '<meta property="og:site_name" content="Final Girls Book Club">',
+                f'<meta property="og:site_name" content="{" ".join(CLUB_WORDS)}">')
+    for prop in ('property="og:title"', 'name="twitter:title"'):
+        page = re.sub(rf'(<meta {prop} content=")[^"]*(")', lambda m: m.group(1) + _h.escape(title) + m.group(2), page)
+    for prop in ('property="og:description"', 'name="twitter:description"'):
+        page = re.sub(rf'(<meta {prop} content=")[^"]*(")', lambda m: m.group(1) + PREVIEW_DESC + m.group(2), page)
+    page = page.replace("apple-touch-icon.png", "after-dark-apple-touch-icon.png")
     page = swap(page, '<meta name="viewport"', '<meta name="robots" content="noindex, nofollow, noarchive">\n  <meta name="viewport"')
     page = re.sub(r"<title>.*?</title>", f"<title>{_h.escape(title)}</title>", page, count=1)
     page = swap(page, "</style>\n</head>", EXTRA_CSS + "  </style>\n</head>")
@@ -96,6 +111,7 @@ def transform(page: str, *, prefix: str, active: str, title: str, assets_up: str
                   f"<span>{CLUB_WORDS[0]}</span> <span>{CLUB_WORDS[1]}</span>", page)
     if assets_up:
         page = page.replace("../assets/", assets_up)
+    page = page.replace("assets/favicon.svg", f"assets/{FAVICON}")
     return page
 
 
@@ -160,7 +176,9 @@ def render_tropes_page() -> str:
                          f'    <ul class="month-list">\n{lis}\n    </ul>\n')
         sections = "\n".join(parts)
     page = (build.TEMPLATES / "archive_index.html").read_text()
-    page = page.replace("__ARCHIVE_SECTIONS__", sections)
+    page = (page.replace("__ARCHIVE_SECTIONS__", sections)
+                .replace("__SOCIAL_CARD_URL__", build.SOCIAL_CARD_URL)
+                .replace("__PAGE_URL__", f"{URL}tropes.html"))
     page = transform(page, prefix="", active="tropes",
                      title=f"{' '.join(CLUB_WORDS)} · Tropes")
     return swap(page, "</span> — Archive</h1>", "</span> — Tropes</h1>")
@@ -178,7 +196,7 @@ def main():
 
     nav_ctx = {"home": "index.html", "archive": "archive/index.html", "stats": "", "polls": "",
                "themes": "", "active": "home"}
-    page = build.render_page(month, page_url=URL, favicon_href="../assets/favicon.svg",
+    page = build.render_page(month, page_url=URL, favicon_href=f"../assets/{FAVICON}",
                              nav_ctx=nav_ctx, is_current=True)
     (OUT / "index.html").write_text(transform(page, prefix="", active="current", title=title))
     print(f"Wrote {OUT / 'index.html'}")
@@ -202,7 +220,7 @@ def main():
              else '<span class="nav-next nav-disabled">Most recent →</span>']
     nav_block = '    <nav class="month-nav">\n' + "".join(f"      {l}\n" for l in links) + '    </nav>\n\n'
     snap = build.render_page(
-        month, page_url=f"{URL}archive/{month['slug']}.html", favicon_href="../../assets/favicon.svg",
+        month, page_url=f"{URL}archive/{month['slug']}.html", favicon_href=f"../../assets/{FAVICON}",
         nav_block=nav_block, nav_ctx={**nav_ctx, "active": "archive"})
     (OUT / "archive" / f"{month['slug']}.html").write_text(
         transform(snap, prefix="../", active="archive", title=title))
