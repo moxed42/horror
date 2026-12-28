@@ -152,6 +152,9 @@ def card_with_extras(book, month_label, assets_prefix="assets/"):
     card, n = re.subn(r'                <span class="meta-pill">[^<]*[Dd]ebut[^<]*</span>\n', "", card)
     if n != 1:
         raise RuntimeError("build_hidden: debut pill not found in book card")
+    card, n = re.subn(r'              <div class="book-type-tag">[^<]*</div>\n', "", card)
+    if n != 1:
+        raise RuntimeError("build_hidden: type pill not found in book card")
     # the origin paragraph is replaced by heat/trope lines (or nothing)
     card, n = re.subn(r'          <p class="origin">\n            <span class="origin-label">Origin:</span>.*?</p>\n',
                       lambda m: extras_html(book), card, count=1, flags=re.S)
