@@ -8,7 +8,7 @@ here touches the main site's files. The pages are:
   <dir>/index.html            current month (books to vote on)
   <dir>/archive/index.html    all months
   <dir>/archive/<slug>.html   one snapshot per month
-  <dir>/tropes.html           every trope across all months
+  <dir>/tropes.html           every trope across all months (only if SHOW_TROPES_PAGE)
 
 The section is "hidden" in the sense that nothing on the main site links to
 it and every page carries a noindex tag. It is NOT access-controlled: anyone
@@ -30,6 +30,8 @@ import build  # noqa: E402
 HIDDEN_DIR = "daddy"                       # URL path: finalgirlsbookclub.com/daddy/
 CLUB_WORDS = ("Final Girls", "After Dark")  # big title on each page
 ACCENT, ACCENT_SOFT = "#e0409a", "#ffc2e4"
+SHOW_TROPES_PAGE = False  # flip to True to build and link the Tropes page again
+VISIT_PATH = "finalgirlsbookclub.moxed42.afterdark"  # separate count from the main site
 # -----------------------------------------------------------------------------
 
 import hashlib  # noqa: E402
@@ -73,7 +75,7 @@ def swap(text: str, old: str, new: str, count: int = 1) -> str:
 def nav(prefix: str, active: str) -> str:
     items = [("current", "Current", f"{prefix}index.html"),
              ("archive", "Archive", f"{prefix}archive/index.html"),
-             ("tropes", "Tropes", f"{prefix}tropes.html")]
+             ] + ([("tropes", "Tropes", f"{prefix}tropes.html")] if SHOW_TROPES_PAGE else [])
     return "".join(
         f'      <a href="{href}"' + (' class="active"' if key == active else "") + f'>{label}</a>\n'
         for key, label, href in items
@@ -86,9 +88,8 @@ def transform(page: str, *, prefix: str, active: str, title: str, assets_up: str
     # nav links (drop Stats/Polls/Themes) and the shared visit counter
     page = re.sub(r'(<nav class="site-nav">\n).*?(      <span class="visit-counter">)',
                   lambda m: m.group(1) + nav(prefix, active) + m.group(2), page, count=1, flags=re.S)
-    page, n = re.subn(r'      <span class="visit-counter">.*?</span>\n(?=      <button)', "", page, count=1, flags=re.S)
-    if n != 1:
-        raise RuntimeError("build_hidden: visit counter block not found")
+    page = swap(page, "path=finalgirlsbookclub.moxed42&label=visits&labelColor=%23111221&countColor=%23f54545",
+                f"path={VISIT_PATH}&label=visits&labelColor=%231d0818&countColor=%23{ACCENT.lstrip('#')}")
     # share button points at the hidden URL
     page = swap(page, 'var SHARE_URL = "https://finalgirlsbookclub.com/";', f'var SHARE_URL = "{URL}";')
     page = swap(page, "Final Girls Book Club: monthly horror picks.", "Final Girls After Dark")
@@ -146,10 +147,15 @@ _orig_card = build.render_book_card
 
 def card_with_extras(book, month_label, assets_prefix="assets/"):
     card = _orig_card(book, month_label, assets_prefix)
-    extra = extras_html(book)
-    if not extra:
-        return card
-    return swap(card, '          <p class="origin">', extra + '          <p class="origin">')
+    card, n = re.subn(r'                <span class="meta-pill">[^<]*[Dd]ebut[^<]*</span>\n', "", card)
+    if n != 1:
+        raise RuntimeError("build_hidden: debut pill not found in book card")
+    # the origin paragraph is replaced by heat/trope lines (or nothing)
+    card, n = re.subn(r'          <p class="origin">\n            <span class="origin-label">Origin:</span>.*?</p>\n',
+                      lambda m: extras_html(book), card, count=1, flags=re.S)
+    if n != 1:
+        raise RuntimeError("build_hidden: origin paragraph not found in book card")
+    return card
 
 
 build.render_book_card = card_with_extras
@@ -232,8 +238,12 @@ def main():
     (OUT / "archive" / "index.html").write_text(idx)
     print("Wrote archive/index.html")
 
-    (OUT / "tropes.html").write_text(render_tropes_page())
-    print("Wrote tropes.html")
+    if SHOW_TROPES_PAGE:
+        (OUT / "tropes.html").write_text(render_tropes_page())
+        print("Wrote tropes.html")
+    elif (OUT / "tropes.html").exists():
+        (OUT / "tropes.html").unlink()
+        print("Removed tropes.html (SHOW_TROPES_PAGE is off)")
 
 
 if __name__ == "__main__":
